@@ -1,0 +1,3563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1120">
+<meta name="description" content="BIJOY VILLA - Premium Rent Management System">
+<meta name="author" content="BIJOY VILLA">
+<title>BIJOY VILLA - Premium Rent Management</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/JsBarcode/3.11.6/JsBarcode.all.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+<style>
+/* ============================================================
+   BIJOY VILLA — Premium Rent Management v3.0
+   Gold premium theme • Dark + Light • Fully responsive
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0B1120;--bg2:#111827;--bg3:#162032;--bg4:#1E293B;
+  --cd:rgba(201,168,76,.05);--tx:#F5F0E8;--tx2:#B8B0A0;--tx3:#78716C;
+  --br:rgba(201,168,76,.12);--ib:rgba(201,168,76,.04);--ib2:rgba(201,168,76,.08);
+  --sh:0 4px 32px rgba(0,0,0,.5);--sh2:0 2px 12px rgba(0,0,0,.3);
+  --gd:#C9A84C;--gl:#E8C547;--gdd:#A68A3E;--gf:rgba(201,168,76,.12);--gbr:rgba(201,168,76,.28);
+  --gn:#34D399;--rd:#F87171;--or:#FBBF24;--bl:#60A5FA;--pu:#A78BFA;
+  --glass:blur(24px);
+  --r:10px;--r2:14px;--r3:18px;
+  --tr:.25s cubic-bezier(.4,0,.2,1);
+  --focus:0 0 0 3px rgba(201,168,76,.35);
+  --font-body:'Poppins',system-ui,-apple-system,sans-serif;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+[data-theme="light"]{
+  --bg:#FAF8F5;--bg2:#F3EFE8;--bg3:#EDE7DC;--bg4:#E5DDCE;
+  --cd:rgba(201,168,76,.04);--tx:#1C1917;--tx2:#57534E;--tx3:#A8A29E;
+  --br:rgba(139,105,20,.18);--ib:rgba(255,255,255,.7);--ib2:rgba(255,255,255,.9);
+  --sh:0 4px 24px rgba(120,100,60,.10);--sh2:0 2px 8px rgba(120,100,60,.06);
+  --gf:rgba(201,168,76,.10);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--tx);min-height:100vh;
+  font-family:var(--font-body);font-size:14px;line-height:1.5;
+  overflow-x:hidden;transition:background .4s,color .4s;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+/* Accessible focus everywhere */
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px;border-radius:4px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:2px solid var(--gd);outline-offset:2px
+}
+/* Skip link for screen readers */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:99999;background:var(--gd);color:#0B1120;padding:10px 18px;border-radius:0 0 8px 0;font-weight:700}
+.skip-link:focus{left:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ===== Backgrounds ===== */
+.dia-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.015;
+  background-image:repeating-conic-gradient(var(--gd) 0% 25%,transparent 0% 50%);background-size:24px 24px}
+[data-theme="light"] .dia-bg{opacity:.01}
+.bg-anim{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgs{position:absolute;border-radius:50%;filter:blur(80px);animation:bgf 20s ease-in-out infinite;will-change:transform}
+@keyframes bgf{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-50px) scale(1.1)}}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(201,168,76,.3);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(201,168,76,.5)}
+*{scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.3) transparent}
+::selection{background:var(--gd);color:var(--bg2)}
+
+/* ===== Loader ===== */
+#ldScr{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#ldScr.hide{opacity:0;visibility:hidden;pointer-events:none}
+.ld-t{text-align:center}
+.ld-r{width:72px;height:72px;position:relative;margin:0 auto 22px}
+.ld-r::before,.ld-r::after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
+.ld-r::before{border-top-color:var(--gd);animation:sp 1s linear infinite}
+.ld-r::after{inset:6px;border-right-color:var(--gl);animation:sp 1.5s linear infinite reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ld-t h2{font-family:var(--font-display);color:var(--gd);font-size:1.6rem;letter-spacing:5px;font-weight:800}
+.ld-t p{color:var(--tx2);font-size:.8rem;letter-spacing:1.5px;margin-top:8px}
+.ld-bar{margin-top:18px;width:180px;height:3px;background:var(--ib);border-radius:2px;overflow:hidden;margin-left:auto;margin-right:auto}
+.ld-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gd),var(--gl));width:0;animation:ldl 1.6s ease-in-out forwards}
+@keyframes ldl{0%{width:0}60%{width:75%}100%{width:100%}}
+
+/* ===== Login ===== */
+#lgScr{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .5s,visibility .5s}
+#lgScr.hide{opacity:0;visibility:hidden;pointer-events:none}
+.lc{background:rgba(255,255,255,.98);border-radius:24px;padding:38px 30px;width:100%;max-width:410px;text-align:center;
+  box-shadow:0 24px 64px rgba(0,0,0,.35),0 0 0 1px rgba(201,168,76,.15);
+  animation:pu .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pu{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+.lc-ic{font-size:46px;color:#C9A84C;margin-bottom:12px}
+.lc h2{font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--bg2);margin-bottom:3px;letter-spacing:1px}
+.lc .tag{font-size:11px;color:#64748b;font-style:italic;line-height:1.4}
+.lc .est{font-size:9.5px;color:#C9A84C;letter-spacing:2.5px;text-transform:uppercase;margin:4px 0 22px;font-weight:700}
+.l-err{color:#dc2626;font-size:11.5px;font-weight:700;margin-bottom:10px;display:none;padding:8px 12px;background:#fef2f2;border-radius:8px;border:1px solid #fecaca}
+.l-err.show{display:block;animation:shk .3s}
+.l-att{font-size:10.5px;color:#dc2626;font-weight:700;margin-top:6px;display:none}
+.l-att.show{display:block}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.liw{position:relative;text-align:left;margin-bottom:12px}
+.liw>i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:14px;z-index:2;pointer-events:none}
+.liw>button.tog-pw{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:#94a3b8;cursor:pointer;padding:8px;font-size:14px}
+.liw>button.tog-pw:hover{color:#C9A84C}
+.li{width:100%;height:50px;padding:0 44px 0 42px;border-radius:12px;border:2px solid #e2e4e8;outline:none;background:#fff;
+  font-size:14px;font-weight:600;color:#1a1a2e;font-family:inherit;transition:all var(--tr)}
+.li:focus{border-color:#C9A84C;box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+.li::placeholder{color:#cbd5e1}
+.lbtn{width:100%;height:52px;border-radius:12px;border:none;background:linear-gradient(135deg,#C9A84C,#A68A3E);color:#0B1120;
+  font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 8px 28px rgba(201,168,76,.35);transition:all var(--tr);font-family:inherit;margin-top:6px}
+.lbtn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(201,168,76,.45)}
+.lbtn:active{transform:translateY(0)}
+.lbtn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.lfp{text-align:right;margin-top:12px}
+.lfp a{color:#C9A84C;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none}
+.lfp a:hover{text-decoration:underline}
+
+/* ===== Toast ===== */
+#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:99999;padding:13px 22px;border-radius:12px;
+  font-weight:700;font-size:13.5px;box-shadow:0 8px 28px rgba(0,0,0,.25);align-items:center;gap:10px;white-space:nowrap;
+  backdrop-filter:blur(12px);display:none;pointer-events:none;max-width:90vw}
+#toast.show{display:flex;animation:ti .3s ease}
+@keyframes ti{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+#toast.ok{background:linear-gradient(135deg,#34D399,#059669);color:#fff}
+#toast.er{background:linear-gradient(135deg,#F87171,#DC2626);color:#fff}
+#toast.wa{background:linear-gradient(135deg,#FBBF24,#D97706);color:#1C1917}
+#toast.inf{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff}
+
+/* ===== Alerts (confirmation modals) ===== */
+.ao{display:none;position:fixed;inset:0;background:rgba(6,14,26,.7);backdrop-filter:blur(10px);z-index:5000;align-items:center;justify-content:center;padding:20px}
+.ao.open{display:flex;animation:fi .2s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.ab{background:rgba(255,255,255,.98);border-radius:20px;padding:28px 24px 20px;max-width:400px;width:100%;text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.2);animation:pu .25s cubic-bezier(.34,1.56,.64,1)}
+.a-ic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.a-ic.del{background:#fee2e2;color:#dc2626}.a-ic.suc{background:#d1fae5;color:#059669}
+.a-ic.wrn{background:#fef3c7;color:#d97706}.a-ic.inf{background:#dbeafe;color:#2563eb}
+.a-tt{font-size:17px;font-weight:800;color:#0f172a;margin-bottom:6px}
+.a-ms{font-size:12.5px;color:#64748b;line-height:1.5;margin-bottom:16px}
+.a-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.abtn{height:40px;padding:0 16px;border-radius:10px;border:none;font-weight:700;font-size:12.5px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:all var(--tr);font-family:inherit}
+.abtn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.abtn:active{transform:translateY(0)}
+.abtn.cc{background:#f1f5f9;color:#475569}
+.abtn.cd{background:linear-gradient(135deg,#DC2626,#B91C1C);color:#fff;box-shadow:0 4px 16px rgba(220,38,38,.3)}
+.abtn.cg{background:linear-gradient(135deg,#059669,#047857);color:#fff;box-shadow:0 4px 16px rgba(5,150,105,.3)}
+.abtn.ogb{background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;box-shadow:0 4px 16px rgba(245,158,11,.3)}
+
+/* ===== Header ===== */
+.hdr{background:linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));position:sticky;top:0;z-index:100;
+  box-shadow:0 4px 24px rgba(0,0,0,.4);border-bottom:1px solid var(--br);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.hdr-in{max-width:1500px;margin:0 auto;padding:0 16px;display:flex;align-items:center;height:58px;gap:12px}
+.hdr-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.hdr-logo{width:36px;height:36px;background:linear-gradient(135deg,var(--gd),var(--gl));border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--bg2);box-shadow:0 4px 12px rgba(201,168,76,.3)}
+.hdr-name{font-family:var(--font-display);font-weight:800;color:var(--gd);font-size:16px;white-space:nowrap;letter-spacing:.5px}
+.tabs{display:flex;gap:2px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{height:38px;border:none;cursor:pointer;font-weight:700;font-size:11px;font-family:inherit;
+  display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.45);background:transparent;
+  border-radius:10px 10px 0 0;transition:all var(--tr);padding:0 14px;white-space:nowrap;flex-shrink:0}
+[data-theme="light"] .tab{color:var(--tx3)}
+.tab.act{background:var(--bg);color:var(--gd)}
+.tab:not(.act):hover{color:#fff;background:rgba(255,255,255,.06)}
+[data-theme="light"] .tab:not(.act):hover{color:var(--tx);background:rgba(201,168,76,.06)}
+.hdr-acts{display:flex;gap:6px;flex-shrink:0}
+.hbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--br);background:var(--ib);color:var(--tx2);
+  font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--tr)}
+.hbtn:hover{background:var(--ib2);color:var(--gd);transform:scale(1.05)}
+.hbtn .badge{position:absolute;top:-2px;right:-2px;background:var(--rd);color:#fff;font-size:8px;font-weight:800;
+  min-width:14px;height:14px;border-radius:7px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.hbtn{position:relative}
+
+/* ===== Pages ===== */
+.pg{display:none;padding:18px;max-width:1500px;margin:0 auto;position:relative;z-index:1;min-height:calc(100vh - 58px)}
+.pg.act{display:block;animation:pgi .3s ease}
+@keyframes pgi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== Stat cards ===== */
+.sg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+.sc{padding:16px;border-radius:var(--r3);color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);opacity:0;transform:translateY(12px);transition:all .5s;cursor:default}
+.sc.vis{opacity:1;transform:none}
+.sc:hover{transform:translateY(-3px)!important;box-shadow:0 10px 28px rgba(0,0,0,.22)!important}
+.sc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 50%,rgba(255,255,255,.04));pointer-events:none}
+[data-theme="light"] .sc::before{background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 50%,rgba(255,255,255,.08))}
+.sc-i{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;
+  font-size:17px;float:left;margin-right:11px}
+.sc-l{font-size:9px;text-transform:uppercase;letter-spacing:.8px;opacity:.85;font-weight:600}
+.sc-v{font-size:18px;font-weight:800;line-height:1.15;margin-top:2px}
+.sc-c{position:absolute;right:8px;bottom:5px;font-size:38px;opacity:.07}
+.s1{background:linear-gradient(135deg,#065F46,#34D399)}
+.s2{background:linear-gradient(135deg,#92400E,#D97706)}
+.s3{background:linear-gradient(135deg,#78350F,#C9A84C)}
+.s4{background:linear-gradient(135deg,#1E3A5F,#60A5FA)}
+.s5{background:linear-gradient(135deg,#7F1D1D,#F87171)}
+.s6{background:linear-gradient(135deg,#312E81,#818CF8)}
+
+/* ===== Charts grid ===== */
+.cg{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:18px}
+.ch{background:var(--cd);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);
+  border-radius:var(--r3);box-shadow:var(--sh);border:1px solid var(--br);padding:18px;transition:background .4s,border-color .4s}
+.ch-t{font-size:13px;font-weight:700;color:var(--gd);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ch canvas{width:100%;border-radius:8px}
+.ch-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:10px;color:var(--tx2)}
+.ch-legend span{display:inline-flex;align-items:center;gap:5px}
+.ch-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+/* ===== Panels ===== */
+.pnl{background:var(--cd);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);padding:20px;
+  border-radius:var(--r3);box-shadow:var(--sh);margin-bottom:16px;border:1px solid var(--br);transition:background .4s,border-color .4s}
+.pnl-h{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--br)}
+.pnl-h h3{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--gd);display:flex;align-items:center;gap:10px}
+.pnl-h p{color:var(--tx2);font-size:.8rem;margin-top:4px}
+
+/* ===== Tables (form-table) ===== */
+.ft{width:100%;border-collapse:collapse;border:1px solid var(--br);border-radius:var(--r2);overflow:hidden}
+.ft thead th{background:linear-gradient(135deg,rgba(212,175,55,.1),rgba(212,175,55,.04));padding:11px 14px;text-align:left;
+  font-size:10px;font-weight:800;color:var(--gd);text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--br);width:26%}
+.ft thead th:nth-child(2){width:74%}
+.ft tbody td{padding:8px 14px;border-bottom:1px solid var(--br);font-size:.85rem;vertical-align:top}
+.ft tbody td:first-child{white-space:nowrap}
+.ft tbody td:first-child i{color:var(--gd);font-size:.8rem;width:16px;text-align:center;margin-right:8px;opacity:.7}
+.tsep td{background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(212,175,55,.03));font-weight:700;color:var(--gd);
+  text-transform:uppercase;font-size:9px;letter-spacing:.8px;text-align:center;padding:9px 14px}
+.ttot td{background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(212,175,55,.04));font-weight:700;color:var(--gd);border-top:2px solid var(--gbr)}
+
+/* ===== Inputs ===== */
+.ti{width:100%;height:42px;padding:0 12px;border-radius:9px;border:1.5px solid var(--br);background:var(--ib);color:var(--tx);
+  font-size:.86rem;font-weight:600;font-family:inherit;outline:none;transition:all var(--tr);-webkit-appearance:none;appearance:none}
+.ti:focus{border-color:var(--gd);box-shadow:var(--focus)}
+.ti[readonly]{opacity:.6;cursor:default}
+.ti::placeholder{color:var(--tx3)}
+select.ti{padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23C9A84C' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.ti-tot{background:transparent;border:none;font-size:1rem;font-weight:800;color:var(--gd);text-align:right;padding-right:0;height:42px}
+.ti-tot:focus{box-shadow:none}
+.ti.err{border-color:var(--rd);background:rgba(248,113,113,.05)}
+.fg-err{color:var(--rd);font-size:10px;font-weight:700;margin-top:3px;display:none}
+.fg-err.show{display:block}
+
+/* ===== Month chips ===== */
+.mc-grid{display:flex;flex-wrap:wrap;gap:5px}
+.mc-c{padding:6px 11px;border-radius:7px;border:1.5px solid var(--br);background:var(--ib);color:var(--tx2);
+  font-family:inherit;font-size:10.5px;font-weight:600;cursor:pointer;transition:all var(--tr);line-height:1.2;
+  min-height:32px;display:inline-flex;align-items:center;justify-content:center}
+.mc-c:hover{border-color:var(--gd);color:var(--gd);transform:translateY(-1px)}
+.mc-c.on{background:linear-gradient(135deg,#C9A84C,#A68A3E);color:#0B1120;border-color:#C9A84C;font-weight:700}
+
+/* ===== File upload ===== */
+.file-up{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.file-up label{padding:8px 14px;border-radius:9px;border:1.5px dashed var(--gbr);background:var(--ib);color:var(--gd);
+  font-size:.78rem;font-weight:600;cursor:pointer;transition:all var(--tr);display:inline-flex;align-items:center;gap:6px}
+.file-up label:hover{background:var(--gf);border-color:var(--gd)}
+.file-up input{display:none}
+.file-up .fn{font-size:.72rem;color:var(--tx2);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-prev{width:42px;height:42px;border-radius:7px;object-fit:cover;border:1px solid var(--br);display:none}
+
+/* ===== Buttons ===== */
+button{height:44px;padding:0 18px;border-radius:var(--r);border:none;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:all var(--tr);font-size:12.5px;font-family:inherit;white-space:nowrap}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.btn-p{background:linear-gradient(135deg,#C9A84C,#A68A3E);color:#0B1120;box-shadow:0 5px 20px rgba(201,168,76,.3)}
+.btn-p:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.4)}
+.btn-s{background:var(--ib);color:var(--tx2);border:1px solid var(--br)}
+.btn-s:hover:not(:disabled){border-color:var(--gd);color:var(--gd)}
+.btn-o{background:transparent;color:var(--gd);border:1.5px solid var(--gd)}
+.btn-o:hover:not(:disabled){background:var(--gd);color:#0B1120}
+.btn-d{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;box-shadow:0 4px 14px rgba(220,38,38,.25)}
+.btn-d:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(220,38,38,.35)}
+.btn-g{background:linear-gradient(135deg,#059669,#047857);color:#fff;box-shadow:0 4px 14px rgba(5,150,105,.25)}
+.btn-g:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(5,150,105,.35)}
+.btn-b{background:linear-gradient(135deg,var(--bg4),var(--bg3));color:var(--gd);border:1px solid var(--gbr)}
+.btn-b:hover:not(:disabled){background:var(--bg3);transform:translateY(-1px)}
+.btn-i{background:linear-gradient(135deg,#7C3AED,#6D28D9);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.25)}
+.btn-i:hover:not(:disabled){transform:translateY(-1px)}
+.btn-sm{height:36px;padding:0 13px;font-size:11px;border-radius:8px}
+.btn-xs{height:30px;padding:0 10px;font-size:10.5px;border-radius:7px}
+.brow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.brow button{flex:0 1 auto}
+
+/* ===== Filters row ===== */
+.flt-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.flt-row select,.flt-row input{height:42px;padding:0 12px;border-radius:9px;border:1.5px solid var(--br);background:var(--ib);color:var(--tx);
+  font-size:12px;font-weight:600;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none;transition:all var(--tr)}
+.flt-row select:focus,.flt-row input:focus{border-color:var(--gd);box-shadow:var(--focus)}
+.flt-row select{padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23C9A84C' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;cursor:pointer}
+.sr-wr{position:relative;flex:1;min-width:180px}
+.sr-wr>i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--tx3);font-size:14px;pointer-events:none}
+.sr-wr input{width:100%!important;padding-left:36px!important}
+.sr-cl{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:7px;border:none;
+  background:var(--ib);color:var(--tx3);cursor:pointer;display:none;align-items:center;justify-content:center;font-size:10px;padding:0}
+.sr-cl.show{display:flex}.sr-cl:hover{background:rgba(248,113,113,.15);color:#dc2626}
+
+/* ===== Filter info / bulk bar ===== */
+.fi-bar{font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:10px;display:none;align-items:center;gap:6px;
+  padding:8px 14px;background:var(--gf);border-radius:9px;border:1px solid var(--br)}
+.fi-bar.show{display:flex}
+.fi-bar strong{color:var(--gd)}
+.bulk-bar{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;padding:10px 14px;background:var(--gf);
+  border-radius:var(--r);border:1px solid var(--gbr)}
+.bulk-bar.show{display:flex}
+.bulk-bar .sel-ct{font-size:11.5px;font-weight:700;color:var(--gd);margin-right:auto}
+
+/* ===== Data table wrapper ===== */
+.tw{background:var(--cd);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-radius:var(--r3);
+  overflow:hidden;box-shadow:var(--sh);border:1px solid var(--br);transition:background .4s,border-color .4s}
+.tw-s{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:calc(100vh - 380px)}
+.tw table{width:100%;border-collapse:collapse;min-width:1200px}
+.tw thead{position:sticky;top:0;z-index:5}
+.tw th{background:linear-gradient(135deg,rgba(212,175,55,.10),rgba(212,175,55,.04));padding:11px 10px;text-align:left;
+  font-size:9.5px;text-transform:uppercase;font-weight:800;color:var(--gd);letter-spacing:.3px;
+  border-bottom:2px solid rgba(212,175,55,.18);white-space:nowrap;user-select:none}
+.tw th[onclick]{cursor:pointer}
+.tw th[onclick]:hover{color:var(--gl)}
+.tw th i{font-size:9px;margin-left:3px;opacity:.5}
+.tw th.sorted i{opacity:1;color:var(--gl)}
+.tw td{padding:10px;font-size:12px;border-bottom:1px solid var(--br);white-space:nowrap;vertical-align:middle}
+.tw tbody tr{transition:background var(--tr);cursor:default}
+.tw tbody tr:hover{background:rgba(212,175,55,.05)}
+.tw tbody tr.sel{background:rgba(212,175,55,.10)}
+.tw tbody tr:last-child td{border-bottom:none}
+.tw .am{font-weight:800;color:var(--gd);text-align:right}
+.tw .acts{text-align:center;white-space:nowrap}
+.tw .nm{font-weight:700}
+
+/* ===== Badges ===== */
+.bdg{padding:3px 9px;border-radius:6px;font-size:9.5px;font-weight:800;display:inline-block;letter-spacing:.3px}
+.bdg-g{background:rgba(52,211,153,.10);color:#34D399;border:1px solid rgba(52,211,153,.25)}
+.bdg-r{background:rgba(248,113,113,.10);color:#F87171;border:1px solid rgba(248,113,113,.25)}
+.bdg-y{background:rgba(251,191,36,.10);color:#FBBF24;border:1px solid rgba(251,191,36,.25)}
+.bdg-b{background:rgba(96,165,250,.10);color:#60A5FA;border:1px solid rgba(96,165,250,.25)}
+[data-theme="light"] .bdg-g{color:#059669}
+[data-theme="light"] .bdg-r{color:#dc2626}
+[data-theme="light"] .bdg-y{color:#d97706}
+[data-theme="light"] .bdg-b{color:#2563eb}
+
+/* ===== Action buttons in table ===== */
+.abtn2{background:none;border:none;cursor:pointer;padding:5px 7px;border-radius:7px;height:auto;font-size:12.5px;
+  transition:all var(--tr);color:var(--tx3);display:inline-flex;align-items:center;justify-content:center}
+.abtn2:hover{transform:scale(1.15)}
+.abtn2.v:hover{color:#3b82f6;background:rgba(59,130,246,.12)}
+.abtn2.e:hover{color:#f59e0b;background:rgba(245,158,11,.12)}
+.abtn2.d:hover{color:#ef4444;background:rgba(239,68,68,.12)}
+.abtn2.p:hover{color:#059669;background:rgba(5,150,105,.12)}
+.abtn2.h:hover{color:#818CF8;background:rgba(129,140,248,.12)}
+
+/* ===== Checkbox ===== */
+.chk{width:17px;height:17px;accent-color:#C9A84C;cursor:pointer;vertical-align:middle}
+
+/* ===== Empty state ===== */
+.nd{text-align:center;padding:50px 20px;color:var(--tx3)}
+.nd i{font-size:36px;display:block;margin-bottom:10px;opacity:.25}
+.nd h3{font-size:14px;font-weight:700;color:var(--gd);margin-bottom:4px}
+.nd p{font-size:11px;color:var(--tx3)}
+
+/* ===== Pagination ===== */
+.pg-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pg-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--br);background:var(--ib);color:var(--tx2);
+  font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--tr);font-family:inherit}
+.pg-btn:hover:not(:disabled){border-color:var(--gd);color:var(--gd)}
+.pg-btn.act{background:var(--gd);color:#0B1120;border-color:var(--gd)}
+.pg-btn:disabled{opacity:.3;cursor:not-allowed}
+.pg-info{font-size:11px;color:var(--tx3);padding:0 6px}
+
+/* ===== Modals ===== */
+.mo{display:none;position:fixed;inset:0;background:rgba(6,14,26,.75);backdrop-filter:blur(8px);z-index:2000;
+  align-items:center;justify-content:center;padding:16px}
+.mo.open{display:flex;animation:fi .2s}
+.mb{background:var(--bg);border-radius:var(--r3);max-height:92vh;display:flex;flex-direction:column;
+  animation:pu .25s cubic-bezier(.34,1.56,.64,1);border:1px solid var(--br);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.mb.sm{width:94%;max-width:460px;padding:24px}
+.mb.md{width:94%;max-width:680px;padding:22px}
+.mb.lg{width:96%;max-width:1100px;padding:20px}
+.mb.md,.mb.lg{overflow-y:auto}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-shrink:0;gap:12px}
+.mh h2{font-weight:800;font-size:16px;color:var(--gd);display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.mh .mh-sub{font-size:11px;color:var(--tx2);font-weight:600}
+.mx{font-size:24px;border:none;background:none;cursor:pointer;color:var(--tx2);height:auto;padding:6px 10px;
+  transition:var(--tr);line-height:1;border-radius:8px;flex-shrink:0}
+.mx:hover{color:#dc2626;background:rgba(220,38,38,.1);transform:scale(1.05)}
+.ma{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-shrink:0;flex-wrap:wrap}
+.ma button{flex:0 1 auto}
+
+/* ===== Print options ===== */
+.po-opts{display:flex;flex-direction:column;gap:10px;margin:0 auto;max-width:360px}
+.po-opt{padding:16px 18px;border-radius:14px;border:2px solid var(--br);background:var(--ib);cursor:pointer;
+  transition:all var(--tr);display:flex;align-items:center;gap:14px;text-align:left;color:inherit}
+.po-opt:hover{border-color:var(--gd);background:rgba(212,175,55,.05);transform:translateX(3px)}
+.po-opt:active{transform:scale(.98)}
+.po-ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.po-ic.c1{background:rgba(52,211,153,.12);color:#34D399}
+.po-ic.c2{background:rgba(201,168,76,.12);color:#C9A84C}
+.po-ic.c3{background:rgba(129,140,248,.12);color:#818CF8}
+.po-tx h4{font-size:.88rem;font-weight:700;color:var(--tx)}.po-tx p{font-size:.72rem;color:var(--tx2);line-height:1.3}
+
+/* ===== View grid ===== */
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.vi{padding:10px 13px;background:var(--ib);border-radius:9px;border:1px solid var(--br)}
+.vi .vl{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--tx3);margin-bottom:3px;font-weight:700}
+.vi .vv{font-size:.86rem;font-weight:700;color:var(--tx);word-break:break-word}
+
+/* ===== Reports tabs ===== */
+.rpt-tabs{display:flex;gap:5px;margin-bottom:16px;flex-wrap:wrap}
+.rpt-tab{padding:8px 16px;border-radius:9px;border:1px solid var(--br);background:var(--ib);color:var(--tx2);
+  font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:all var(--tr)}
+.rpt-tab:hover{border-color:var(--gd);color:var(--gd)}
+.rpt-tab.on{background:linear-gradient(135deg,#C9A84C,#A68A3E);color:#0B1120;border-color:#C9A84C}
+.rpt-ct{display:none}.rpt-ct.on{display:block;animation:pgi .25s}
+.rpt-tbl{width:100%;border-collapse:collapse;margin-top:12px}
+.rpt-tbl th{background:rgba(212,175,55,.07);padding:9px 10px;text-align:left;font-size:9.5px;text-transform:uppercase;
+  font-weight:800;color:var(--gd);border:1px solid var(--br);letter-spacing:.3px}
+.rpt-tbl td{padding:8px 10px;border:1px solid var(--br);font-size:11.5px}
+.rpt-tbl tr:nth-child(even) td{background:rgba(212,175,55,.025)}
+.rpt-tbl .tot{font-weight:800;color:var(--gd);background:rgba(212,175,55,.07)!important}
+
+/* ===== Settings ===== */
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.set-card{background:var(--ib);border:1px solid var(--br);border-radius:var(--r3);padding:18px;transition:all var(--tr)}
+.set-card:hover{border-color:var(--gbr);transform:translateY(-2px)}
+.set-card h4{font-size:13px;font-weight:700;color:var(--gd);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.set-card p{font-size:11.5px;color:var(--tx2);margin-bottom:14px;line-height:1.5}
+
+/* ===== Form layout ===== */
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.frow.f1{grid-template-columns:1fr 1fr}
+.frow.f3{grid-template-columns:1fr 1fr 1fr}
+.frow .fg{display:flex;flex-direction:column;gap:4px;min-width:0}
+.frow .fg.fl{grid-column:1/-1}
+.frow .fg label{font-size:10px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.4px}
+.frow .fg label .req{color:var(--rd);margin-left:2px}
+.sec-label{margin:14px 0 8px;font-size:11px;font-weight:800;color:var(--gd);text-transform:uppercase;letter-spacing:.6px;
+  display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--br)}
+.sec-label:first-of-type{margin-top:0}
+
+/* ===== Session bar ===== */
+.sess-bar{position:fixed;bottom:0;left:0;right:0;z-index:8000;height:3px;background:var(--bg2);opacity:0;transition:opacity .3s}
+.sess-bar.show{opacity:1}
+.sess-bar.warn{opacity:1;background:linear-gradient(90deg,#FBBF24,#F87171)}
+.sess-bar span{display:block;height:100%;background:var(--gn);width:100%;transform-origin:left;transition:transform 1s linear}
+
+/* ===== Due reminders widget ===== */
+.due-wid{background:var(--cd);border:1px solid var(--br);border-radius:var(--r3);padding:16px;margin-bottom:16px}
+.due-wid .ch-t{display:flex;justify-content:space-between;align-items:center}
+.due-list{max-height:280px;overflow-y:auto;margin-top:10px}
+.due-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--ib);border:1px solid var(--br);
+  border-radius:9px;margin-bottom:7px;font-size:12px;transition:all var(--tr)}
+.due-item:hover{border-color:var(--gd);transform:translateX(2px)}
+.due-item .di-ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0}
+.due-item .di-ic.ov{background:rgba(248,113,113,.12);color:#F87171}
+.due-item .di-ic.du{background:rgba(251,191,36,.12);color:#FBBF24}
+.due-item .di-tx{flex:1;min-width:0}
+.due-item .di-nm{font-weight:700;color:var(--tx);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.due-item .di-info{font-size:10px;color:var(--tx3);margin-top:2px}
+.due-item .di-amt{font-weight:800;color:var(--rd);font-size:13px}
+
+/* ===== Tenant history ===== */
+.th-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.th-stat{padding:10px 12px;background:var(--ib);border-radius:9px;border:1px solid var(--br);text-align:center}
+.th-stat .th-l{font-size:9px;text-transform:uppercase;color:var(--tx3);font-weight:700;letter-spacing:.4px}
+.th-stat .th-v{font-size:14px;font-weight:800;color:var(--gd);margin-top:2px}
+.th-timeline{max-height:300px;overflow-y:auto}
+.th-tl-item{display:flex;gap:10px;padding:9px 12px;background:var(--ib);border-radius:9px;border:1px solid var(--br);margin-bottom:6px;font-size:11.5px;align-items:center}
+.th-tl-item .ti-dt{font-size:10px;color:var(--gd);font-weight:700;min-width:80px}
+.th-tl-item .ti-rn{font-weight:700;color:var(--tx);flex:1;min-width:0}
+.th-tl-item .ti-am{font-weight:800;color:var(--gd)}
+
+/* ===== Audit log ===== */
+.al-item{display:flex;gap:10px;padding:9px 12px;background:var(--ib);border-radius:9px;border:1px solid var(--br);
+  margin-bottom:6px;font-size:11px;align-items:center}
+.al-item .al-ic{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.al-ic.create{background:rgba(52,211,153,.12);color:#34D399}
+.al-ic.update{background:rgba(96,165,250,.12);color:#60A5FA}
+.al-ic.delete{background:rgba(248,113,113,.12);color:#F87171}
+.al-ic.login{background:rgba(201,168,76,.12);color:#C9A84C}
+.al-ic.logout{background:rgba(168,162,158,.15);color:var(--tx3)}
+.al-ic.restore{background:rgba(129,140,248,.12);color:#818CF8}
+.al-ic.backup{background:rgba(245,158,11,.12);color:#FBBF24}
+.al-item .al-tx{flex:1;min-width:0}
+.al-item .al-act{font-weight:700;color:var(--tx);font-size:12px}
+.al-item .al-meta{font-size:10px;color:var(--tx3);margin-top:1px}
+.al-item .al-tm{font-size:10px;color:var(--gd);font-weight:600;white-space:nowrap}
+
+/* ===== Responsive ===== */
+@media(max-width:1200px){.sg{grid-template-columns:repeat(3,1fr)}.cg{grid-template-columns:1fr}.th-summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+.hdr-in{padding:0 10px;height:52px;gap:8px}
+.hdr-name{display:none}
+.hdr-logo{width:32px;height:32px;font-size:14px}
+.tabs{gap:1px;-webkit-overflow-scrolling:touch}
+.tab{height:36px;font-size:10px;padding:0 11px;gap:4px;border-radius:8px}
+.hbtn{width:34px;height:34px;font-size:12px;border-radius:8px}
+.pg{padding:14px 10px;min-height:calc(100vh - 52px)}
+.sg{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.sc{padding:13px;border-radius:var(--r2)}
+.sc-i{width:34px;height:34px;font-size:14px;margin-right:8px}
+.sc-l{font-size:8px}
+.sc-v{font-size:15px}
+.sc-c{font-size:30px}
+.cg{grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+.ch{padding:14px}
+.ch-t{font-size:12px;margin-bottom:10px}
+.pnl{padding:14px;margin-bottom:12px}
+.pnl-h{margin-bottom:14px;padding-bottom:10px}
+.pnl-h h3{font-size:1.05rem;gap:6px}
+.pnl-h p{font-size:.75rem}
+.frow{gap:8px;margin-bottom:9px}
+.fg label{font-size:9px}
+.ti{height:42px;font-size:.84rem;padding:0 11px}
+.mc-grid{gap:4px}
+.mc-c{font-size:9.5px;padding:5px 8px;min-height:32px}
+button{height:44px;padding:0 14px;font-size:12px;border-radius:var(--r)}
+.btn-sm{height:38px;padding:0 11px;font-size:11px}
+.brow{gap:8px;margin-top:14px}
+.brow button{flex:1 1 auto;justify-content:center;min-width:120px}
+.tw-s{max-height:none;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw .acts .abtn2{font-size:15px;width:36px;height:36px;justify-content:center;border-radius:8px}
+.flt-row{gap:6px;margin-bottom:9px}
+.flt-row select,.flt-row input{height:40px;font-size:11.5px;padding:0 8px;flex:1 1 calc(50% - 3px);min-width:0}
+.flt-row .sr-wr{flex:1 1 100%;min-width:0;order:10}
+.mo{padding:8px}
+.mb.sm{max-width:100%;width:100%;padding:20px 16px;border-radius:var(--r2)}
+.mb.md{max-width:100%;width:100%;padding:18px 14px;border-radius:var(--r2)}
+.mb.lg{max-width:100%;width:100%;padding:16px 12px;border-radius:var(--r2)}
+.mh{margin-bottom:14px}
+.mh h2{font-size:14px;gap:6px}
+.mx{font-size:22px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.ma{gap:6px;margin-top:14px}
+.ma button{flex:1 1 auto;justify-content:center;min-height:42px;min-width:100px}
+.po-opts{max-width:100%}
+.po-opt{padding:14px;gap:12px;border-radius:12px}
+.po-ic{width:40px;height:40px;font-size:16px;border-radius:10px}
+.po-tx h4{font-size:.84rem}
+.po-tx p{font-size:.7rem}
+.vg{grid-template-columns:1fr 1fr;gap:6px}
+.vi{padding:9px 11px}
+.vi .vl{font-size:8px}
+.vi .vv{font-size:.82rem}
+.rpt-tabs{gap:4px;margin-bottom:11px}
+.rpt-tab{padding:7px 13px;font-size:10.5px;border-radius:8px}
+.rpt-tbl th{padding:7px 7px;font-size:8.5px}
+.rpt-tbl td{padding:6px 7px;font-size:11px}
+.set-grid{grid-template-columns:1fr;gap:10px}
+.set-card{padding:15px;border-radius:var(--r2)}
+.set-card h4{font-size:12px;margin-bottom:8px}
+.set-card p{font-size:11px;margin-bottom:12px}
+.nd{padding:36px 18px}
+.nd h3{font-size:13px}
+.pg-bar{gap:5px;flex-wrap:wrap;margin-top:12px}
+.pg-btn{width:32px;height:32px;font-size:10px;border-radius:7px}
+.pg-info{font-size:10.5px}
+.fi-bar{font-size:10.5px;padding:7px 11px;border-radius:7px}
+.bulk-bar{padding:9px 11px;gap:6px;border-radius:var(--r)}
+.bulk-bar .sel-ct{font-size:11px}
+.bulk-bar button{flex:1 1 auto;min-width:0;justify-content:center}
+.ab{max-width:94vw;padding:22px 18px;border-radius:var(--r2)}
+.a-ic{width:50px;height:50px;font-size:21px}
+.a-tt{font-size:15px}
+.a-ms{font-size:12px;margin-bottom:14px}
+.a-btns{flex-wrap:wrap;gap:6px}
+.a-btns .abtn{min-height:40px;min-width:40px;flex:1 1 auto;justify-content:center}
+.file-up label{padding:9px 14px;font-size:.78rem}
+.file-up .fn{max-width:130px;font-size:.7rem}
+.file-prev{width:38px;height:38px}
+.bdg{padding:3px 8px;font-size:9px}
+.th-summary{grid-template-columns:1fr 1fr;gap:6px}
+}
+@media(max-width:480px){
+.sg{grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.sc{padding:11px}
+.sc-i{width:30px;height:30px;font-size:12px;margin-right:7px}
+.sc-l{font-size:7.5px}
+.sc-v{font-size:13.5px}
+.sc-c{font-size:26px}
+}
+@media(max-width:400px){
+.hdr-in{padding:0 7px;height:48px;gap:5px}
+.hdr-logo{width:28px;height:28px;font-size:12px}
+.tab{font-size:9px;padding:0 8px;gap:3px;height:34px}
+.hbtn{width:30px;height:30px;font-size:11px}
+.pg{padding:11px 7px}
+.sc{padding:10px}
+.sc-i{width:28px;height:28px;font-size:11px;margin-right:6px}
+.sc-l{font-size:7px}
+.sc-v{font-size:12.5px}
+.sc-c{font-size:22px}
+.pnl{padding:12px}
+.pnl-h h3{font-size:.95rem}
+.frow{gap:7px;margin-bottom:7px}
+.ti{height:40px;font-size:.82rem;padding:0 9px}
+.mc-c{font-size:8.5px;padding:4px 7px;min-height:30px}
+button{height:42px;font-size:11px;padding:0 12px}
+.btn-sm{height:36px;font-size:10px;padding:0 9px}
+.tw .nm{font-size:12.5px}
+.tw .am{font-size:13px}
+.vg{grid-template-columns:1fr;gap:5px}
+.rpt-tab{padding:6px 10px;font-size:10px}
+.rpt-tbl th{padding:5px 4px;font-size:7.5px}
+.rpt-tbl td{padding:5px 4px;font-size:10px}
+.set-card{padding:13px}
+.set-card h4{font-size:11.5px}
+.ab{padding:18px 14px}
+.a-ic{width:44px;height:44px;font-size:18px}
+.a-tt{font-size:14px}
+.po-opt{padding:12px;gap:10px}
+.po-ic{width:36px;height:36px;font-size:14px}
+}
+/* ===== Mobile table → cards ===== */
+@media(max-width:768px){
+.ft thead{display:none}
+.ft,.ft tbody,.ft tr{display:block}
+.ft tr{margin-bottom:1px;border-bottom:1px solid var(--br);padding:5px 0}
+.ft td{display:flex;align-items:center;padding:5px 12px;border:none!important;font-size:11.5px}
+.tsep{display:none}
+.tw table{min-width:unset!important}
+.tw thead{display:none}
+.tw tbody tr{display:flex;flex-wrap:wrap;margin:0 0 10px;background:var(--cd);border-radius:var(--r2);padding:13px;
+  box-shadow:var(--sh);border:1px solid var(--br);gap:3px 0;align-items:center}
+.tw td{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border:none!important;white-space:normal;font-size:11.5px}
+.tw td::before{content:attr(data-l);font-weight:800;color:var(--tx3);font-size:9px;text-transform:uppercase;letter-spacing:.2px;
+  margin-right:10px;flex-shrink:0;min-width:70px}
+.tw td:first-child{width:100%;justify-content:flex-start;gap:6px;padding-bottom:3px}
+.tw td:first-child::before{display:none}
+.tw .nm{font-size:13.5px;font-weight:800;padding-bottom:4px;border-bottom:1px dashed var(--br);margin-bottom:4px;width:100%}
+.tw .nm::before{display:none}
+.tw .dt{font-size:10.5px;color:var(--gd);width:100%}.tw .dt::before{display:none}
+.tw .am{font-size:14.5px;padding-top:6px;border-top:1px solid var(--br);margin-top:3px;width:100%}.tw .am::before{display:none}
+.tw .acts{justify-content:flex-end;padding-top:7px;gap:5px;width:100%}.tw .acts::before{display:none}
+.set-grid{grid-template-columns:1fr}
+.cg{grid-template-columns:1fr}
+.frow{grid-template-columns:1fr!important}
+.frow.f3{grid-template-columns:1fr!important}
+}
+
+/* ===== Print Area — Calculated by Python (300 DPI, CMYK-safe) =====
+   Single copy: ~257mm of 287mm usable (BIG fonts)
+   Both copies: ~135mm/receipt + 4mm cut = 274mm of 287mm usable
+   All borders >= 0.5pt (print-safe minimum @ 300 DPI)
+   ============================================================ */
+#printArea{display:none}
+@media print{
+@page{size:A4 portrait;margin:5mm}
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html{background:#fff!important}
+body{background:#fff!important;overflow:visible!important;color:#1A1A1A}
+body>*:not(#printArea){display:none!important}
+#printArea{display:block!important;padding:0;margin:0;font-family:'Poppins',Arial,sans-serif;color:#1A1A1A;background:#fff}
+
+/* ===== SINGLE COPY — 1 full A4, BIG FONTS (calculated 257mm/287mm) ===== */
+.rcp{width:100%;max-width:200mm;margin:0 auto;padding:0;position:relative;font-size:13pt;line-height:1.3}
+.rcp-o{border:3pt solid #8B6914;padding:1pt;page-break-inside:avoid;break-inside:avoid}
+.rcp-i{border:2pt solid #B8960C;padding:2mm 4mm;position:relative;page-break-inside:avoid;break-inside:avoid}
+.rcp-i::after{content:'';position:absolute;inset:2mm;border:0.75pt solid rgba(201,168,76,.35);pointer-events:none}
+.rcp-ct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:80pt;color:rgba(139,105,20,.045);font-weight:900;letter-spacing:16pt;font-family:'Playfair Display',serif;pointer-events:none;white-space:nowrap;z-index:0}
+.rcp>*{position:relative;z-index:1}
+.rcp-title{text-align:center;margin-bottom:2.5mm;padding:1.5mm 0;background:linear-gradient(135deg,#8B6914,#C9A84C,#A68A3E);color:#fff;font-size:14pt;font-weight:800;letter-spacing:3pt;text-transform:uppercase}
+.rcp-subtitle{text-align:center;font-size:11pt;color:#888;letter-spacing:.5pt;margin-bottom:2mm;font-weight:600}
+.rcp-hd{text-align:center;margin-bottom:2mm;padding-bottom:1.5mm;border-bottom:2pt solid #8B6914;position:relative}
+.rcp-hd-table{display:flex;align-items:center;justify-content:space-between;gap:4mm}
+.rcp-hd-left{text-align:left;flex:1}
+.rcp-hd-center{text-align:center;flex:2}
+.rcp-hd-right{text-align:right;flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:1mm}
+.rcp-logo{font-size:28pt;color:#8B6914;margin-bottom:0}
+.rcp-hd h1{font-family:'Playfair Display',Georgia,serif;font-size:24pt;font-weight:900;color:#1a1a1a;letter-spacing:3pt;margin:0}
+.rcp-tag{font-size:12pt;color:#666;font-style:italic;margin-top:.5mm}
+.rcp-est{font-size:10pt;color:#8B6914;letter-spacing:2pt;text-transform:uppercase;margin-top:.3mm;font-weight:700}
+.rcp-qr{display:inline-flex;flex-direction:column;align-items:center;gap:.5mm}
+.rcp-bar-img{height:28px;width:140px}
+.rcp-bar-label{font-size:9pt;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.3pt;margin-top:.3mm}
+.rcp-info{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 6mm;margin-bottom:2.5mm;font-size:13pt;padding:1.5mm;background:linear-gradient(135deg,#FFFBEB,#FEF9E7);border:0.5pt solid #E5D9B8}
+.ri-l{font-weight:700;color:#888;font-size:9pt;text-transform:uppercase;letter-spacing:.3pt}
+.ri-v{font-weight:700;color:#1a1a1a;word-break:break-word;font-size:13pt}
+.ri-v.rn{color:#8B6914;font-size:15pt;font-weight:800}
+.rcp-tbl{width:100%;border-collapse:collapse;margin-bottom:2mm}
+.rcp-tbl th{background:linear-gradient(135deg,#8B6914,#A68A3E);color:#fff;padding:0.6mm 2.5mm;text-align:left;font-size:12pt;text-transform:uppercase;font-weight:800;border:1pt solid #8B6914;letter-spacing:.4pt}
+.rcp-tbl th:last-child{text-align:right}
+.rcp-tbl td{padding:0.4mm 2.5mm;border:1pt solid #B8960C;font-size:13pt}
+.rcp-tbl tr:nth-child(even) td{background:#FEFBF0}
+.rt-amt{text-align:right;font-weight:700}
+.rt-total td{font-weight:800;font-size:15pt;background:linear-gradient(135deg,#FFFBEB,#FEF3C7)!important;color:#1a1a1a;border-top:2pt solid #8B6914}
+.rcp-gt{text-align:right;font-size:22pt;font-weight:900;color:#1a1a1a;padding:1mm 0;border-top:2pt solid #8B6914}
+.rcp-status-banner{padding:1mm 3mm;margin:1mm 0 2mm;text-align:center;font-weight:800;font-size:14pt;letter-spacing:.5pt;text-transform:uppercase}
+.rcp-status-banner.paid{background:#d1fae5;color:#065F46;border:1pt solid #6ee7b7}
+.rcp-status-banner.partial{background:#fef3c7;color:#92400E;border:1pt solid #fcd34d}
+.rcp-status-banner.due{background:#fee2e2;color:#991b1b;border:1pt solid #fca5a5}
+.rcp-status-banner.overdue{background:#fee2e2;color:#7f1d1d;border:1pt solid #f87171}
+.rcp-wd{text-align:right;font-size:12pt;color:#666;font-style:italic;margin-bottom:1.5mm}
+.rcp-notes{font-size:11pt;color:#555;margin-bottom:1mm;padding:0.8mm 2mm;background:#f9fafb;border:0.75pt solid #B8960C}
+.rcp-dig{display:flex;justify-content:space-between;margin-top:1mm;padding-top:0.3mm;border-top:0.75pt solid #999;font-size:9pt;color:#999}
+.rcp-sig{display:flex;justify-content:space-between;margin-top:2.5mm}
+.sig-b{text-align:center;width:42%}
+.sig-l{border-top:2pt solid #1a1a1a;margin-top:6.5mm;padding-top:0.5mm;font-size:11pt;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.8pt}
+
+/* Page-break protection */
+.rcp,.rcp-o,.rcp-i,.rcp-tbl,.rcp-info,.rcp-sig{page-break-inside:avoid;break-inside:avoid}
+
+/* ===== BOTH COPIES — 2 receipts on 1 A4 (calculated 135mm/receipt) ===== */
+.bw{width:200mm;margin:0 auto;page-break-inside:avoid;break-inside:avoid}
+.bh{width:100%;page-break-inside:avoid;break-inside:avoid}
+.bh .rcp{padding:0;font-size:9pt;line-height:1.25}
+.bh .rcp-o{border:2pt solid #8B6914;padding:0.5pt}
+.bh .rcp-i{padding:0.8mm 2mm;border:1.5pt solid #B8960C}
+.bh .rcp-i::after{inset:0.5mm;border:0.5pt solid rgba(201,168,76,.25)}
+.bh .rcp-ct{font-size:36pt;letter-spacing:8pt}
+.bh .rcp-title{font-size:10pt;padding:0.4mm 0;margin-bottom:0.6mm;letter-spacing:2pt}
+.bh .rcp-subtitle{font-size:6pt;margin-bottom:0.2mm}
+.bh .rcp-hd{margin-bottom:0.5mm;padding-bottom:0.2mm}
+.bh .rcp-hd h1{font-size:12pt;letter-spacing:1.5pt;margin:0}
+.bh .rcp-logo{font-size:13pt;margin-bottom:0}
+.bh .rcp-tag{font-size:6pt;margin-top:0.1mm}
+.bh .rcp-est{font-size:5pt}
+.bh .rcp-bar-label{font-size:5pt}
+.bh .rcp-bar-img{height:16px;width:90px}
+.bh .rcp-info{margin-bottom:0.8mm;gap:0.3mm 2mm;font-size:8pt;padding:0.6mm}
+.bh .ri-l{font-size:5pt}.bh .ri-v{font-size:8pt}.bh .ri-v.rn{font-size:10pt}
+.bh .rcp-tbl{margin-bottom:0.5mm}
+.bh .rcp-tbl th{padding:0.3mm 1.5mm;font-size:8pt}
+.bh .rcp-tbl td{padding:0.15mm 1.5mm;font-size:9pt}
+.bh .rt-total td{font-size:11pt;padding:0.3mm 1.5mm}
+.bh .rcp-gt{font-size:14pt;padding:0.4mm 0}
+.bh .rcp-status-banner{font-size:9pt;padding:0.4mm 2mm;margin:0.4mm 0 0.6mm}
+.bh .rcp-wd{font-size:6pt;margin-bottom:0.3mm}
+.bh .rcp-notes{font-size:6pt;padding:0.2mm 1mm;margin-bottom:0.2mm}
+.bh .rcp-dig{font-size:5pt;margin-top:0.1mm}
+.bh .rcp-sig{margin-top:0.8mm}
+.bh .sig-l{margin-top:2.5mm;font-size:6pt}
+
+.cut-line{width:200mm;margin:1mm auto;padding:0.5mm 0;text-align:center;border:none;position:relative;page-break-inside:avoid;break-inside:avoid}
+.cut-line::before{content:'';position:absolute;top:50%;left:5mm;right:5mm;height:0;border-top:0.75pt dashed #999}
+.cut-line span{position:relative;background:#fff;padding:0 4mm;font-size:11pt;font-weight:800;color:#8B6914;letter-spacing:2pt;text-transform:uppercase;display:inline-flex;align-items:center;gap:2mm}
+.cut-line .scissors{font-size:11pt;color:#666}
+
+/* Force color preservation */
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+
+/* Restore table display for print */
+#printArea table,#printArea thead,#printArea tbody,#printArea tr,#printArea th,#printArea td{display:table!important}
+#printArea thead{display:table-header-group!important}
+#printArea tbody{display:table-row-group!important}
+#printArea tr{display:table-row!important}
+#printArea th,#printArea td{display:table-cell!important}
+#printArea td::before{display:none!important;content:none!important}
+#printArea .rcp-info{display:grid!important}
+#printArea .rcp-sig{display:flex!important}
+#printArea .rcp-hd-table{display:flex!important}
+#printArea .rcp-qr{display:inline-flex!important}
+#printArea .rcp-dig{display:flex!important}
+#printArea .bh .rcp-qr{display:inline-flex!important}
+#printArea script{display:none!important}
+}
+
+/* ===== Reduced motion ===== */
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+  transition-duration:.01ms!important;scroll-behavior:auto!important}
+.bgs{animation:none!important}
+}
+
+/* ===== High contrast ===== */
+@media(forced-colors:active){
+.tab,.hbtn,.ti,.btn-p,.btn-s,.btn-o{border:1px solid ButtonText}
+.sc{border:1px solid ButtonText}
+}
+
+/* ===== Print-hide helper ===== */
+.no-print{display:block}
+@media print{.no-print{display:none!important}}
+
+/* ===== Helper utilities ===== */
+.text-right{text-align:right}.text-center{text-align:center}
+.mt-0{margin-top:0}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}
+.mb-0{margin-bottom:0}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}
+.dnone{display:none}.flex{display:flex}.flex-wrap{flex-wrap:wrap}.gap-2{gap:8px}.gap-3{gap:12px}
+.flex-1{flex:1;min-width:0}.justify-between{justify-content:space-between}.items-center{align-items:center}
+</style>
+</head>
+<body>
+
+<a href="#app" class="skip-link">Skip to main content</a>
+
+<div class="dia-bg" aria-hidden="true"></div>
+<div class="bg-anim" aria-hidden="true">
+  <div class="bgs" style="width:280px;height:280px;top:-60px;left:-50px;background:var(--gd)"></div>
+  <div class="bgs" style="width:180px;height:180px;top:18%;right:-40px;background:var(--gl)"></div>
+  <div class="bgs" style="width:140px;height:140px;bottom:12%;left:8%;background:var(--gdd)"></div>
+</div>
+
+<!-- ===== Loader ===== -->
+<div id="ldScr" role="status" aria-live="polite">
+  <div class="ld-t">
+    <div class="ld-r" aria-hidden="true"></div>
+    <h2>BIJOY VILLA</h2>
+    <p>Initializing system</p>
+    <div class="ld-bar" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+
+<!-- ===== Login ===== -->
+<div id="lgScr" role="dialog" aria-labelledby="lgTitle" aria-modal="true">
+  <div class="lc">
+    <div class="lc-ic" aria-hidden="true"><i class="fas fa-building"></i></div>
+    <h2 id="lgTitle">BIJOY VILLA</h2>
+    <p class="tag">A Home Filled with Peace, Love &amp; Endless Blessings</p>
+    <p class="est">Established 2021</p>
+    <div class="l-err" id="lgErr" role="alert"></div>
+    <div class="l-att" id="lgAtt" role="alert"></div>
+    <form id="lgForm" autocomplete="off" onsubmit="return false">
+      <div class="liw">
+        <i class="fas fa-user" aria-hidden="true"></i>
+        <input type="text" id="lgU" class="li" placeholder="Username" autocomplete="username" aria-label="Username" required>
+      </div>
+      <div class="liw">
+        <i class="fas fa-lock" aria-hidden="true"></i>
+        <input type="password" id="lgP" class="li" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+        <button type="button" class="tog-pw" onclick="togPw('lgP',this)" aria-label="Show password"><i class="fas fa-eye"></i></button>
+      </div>
+      <button type="submit" class="lbtn" id="lgBtn" onclick="doLogin()">
+        <i class="fas fa-right-to-bracket" aria-hidden="true"></i> UNLOCK
+      </button>
+    </form>
+    <div class="lfp"><a onclick="showForgot()" tabindex="0" onkeydown="if(event.key==='Enter')showForgot()">Forgot Password?</a></div>
+  </div>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<!-- ===== Toast (aria-live region) ===== -->
+<div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ===== Confirmation / Alert Modals ===== -->
+<div class="ao" id="aDel" role="dialog" aria-modal="true" aria-labelledby="aDelTitle">
+  <div class="ab">
+    <div class="a-ic del" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+    <div class="a-tt" id="aDelTitle">Move to Recycle Bin?</div>
+    <div class="a-ms" id="aDelMs">This record will be moved to the recycle bin. You can restore it later.</div>
+    <div class="a-btns">
+      <button class="abtn cc" onclick="clA('aDel')">Cancel</button>
+      <button class="abtn cd" onclick="cfmDel()"><i class="fas fa-trash" aria-hidden="true"></i> Move to Bin</button>
+    </div>
+  </div>
+</div>
+
+<div class="ao" id="aBDel" role="dialog" aria-modal="true" aria-labelledby="aBDelTitle">
+  <div class="ab">
+    <div class="a-ic del" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></div>
+    <div class="a-tt" id="aBDelTitle">Delete Forever?</div>
+    <div class="a-ms">This will permanently delete the record. This cannot be undone!</div>
+    <div class="a-btns">
+      <button class="abtn cc" onclick="clA('aBDel')">Cancel</button>
+      <button class="abtn cd" onclick="cfmBDel()"><i class="fas fa-trash" aria-hidden="true"></i> Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="ao" id="aSuc" role="dialog" aria-modal="true" aria-labelledby="aSucTitle">
+  <div class="ab">
+    <div class="a-ic suc" style="width:64px;height:64px;font-size:28px" aria-hidden="true"><i class="fas fa-check"></i></div>
+    <div class="a-tt" id="aSucTitle">Saved Successfully!</div>
+    <div class="a-ms" id="aSucMs">Record added to database.</div>
+  </div>
+</div>
+
+<div class="ao" id="aDup" role="dialog" aria-modal="true" aria-labelledby="aDupTitle">
+  <div class="ab">
+    <div class="a-ic wrn" aria-hidden="true"><i class="fas fa-exclamation-circle"></i></div>
+    <div class="a-tt" id="aDupTitle">Duplicate Entry Detected</div>
+    <div class="a-ms" id="aDupMs"></div>
+    <div class="a-btns">
+      <button class="abtn cc" onclick="clA('aDup')">Cancel</button>
+      <button class="abtn ogb" onclick="forceSave()"><i class="fas fa-save" aria-hidden="true"></i> Save Anyway</button>
+    </div>
+  </div>
+</div>
+
+<div class="ao" id="aLogout" role="dialog" aria-modal="true" aria-labelledby="aLOTitle">
+  <div class="ab">
+    <div class="a-ic inf" aria-hidden="true"><i class="fas fa-clock"></i></div>
+    <div class="a-tt" id="aLOTitle">Session Timeout</div>
+    <div class="a-ms">You have been logged out due to inactivity.</div>
+    <div class="a-btns">
+      <button class="abtn cg" onclick="location.reload()"><i class="fas fa-redo" aria-hidden="true"></i> Login Again</button>
+    </div>
+  </div>
+</div>
+
+<div class="ao" id="aRst" role="dialog" aria-modal="true" aria-labelledby="aRstTitle">
+  <div class="ab">
+    <div class="a-ic wrn" aria-hidden="true"><i class="fas fa-database"></i></div>
+    <div class="a-tt" id="aRstTitle">Restore Database?</div>
+    <div class="a-ms">Current data will be replaced with the backup file contents.</div>
+    <div class="a-btns">
+      <button class="abtn cc" onclick="clA('aRst')">Cancel</button>
+      <button class="abtn ogb" onclick="doRestore()"><i class="fas fa-upload" aria-hidden="true"></i> Restore</button>
+    </div>
+  </div>
+</div>
+
+<div class="ao" id="aRstDB" role="dialog" aria-modal="true" aria-labelledby="aRstDBTitle">
+  <div class="ab">
+    <div class="a-ic del" aria-hidden="true"><i class="fas fa-database"></i></div>
+    <div class="a-tt" id="aRstDBTitle">Reset ALL Data?</div>
+    <div class="a-ms">This will permanently delete ALL records, bin items, and audit logs. Type <strong>DELETE</strong> to confirm:</div>
+    <div style="margin:10px 0"><input type="text" id="rstConfirm" class="li" placeholder="Type DELETE" aria-label="Type DELETE to confirm" style="text-align:center;text-transform:uppercase;letter-spacing:2px"></div>
+    <div class="a-btns">
+      <button class="abtn cc" onclick="clA('aRstDB')">Cancel</button>
+      <button class="abtn cd" onclick="cfmResetDB()"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Reset Everything</button>
+    </div>
+  </div>
+</div>
+
+<div class="ao" id="aCPw" role="dialog" aria-modal="true" aria-labelledby="aCPwTitle">
+  <div class="ab" style="max-width:420px">
+    <div class="a-ic inf" aria-hidden="true"><i class="fas fa-key"></i></div>
+    <div class="a-tt" id="aCPwTitle">Change Password</div>
+    <div style="text-align:left;margin-bottom:14px">
+      <div class="liw" style="margin-bottom:10px">
+        <i class="fas fa-lock" aria-hidden="true"></i>
+        <input type="password" id="cpOld" class="li" placeholder="Current Password" autocomplete="current-password" aria-label="Current password">
+        <button type="button" class="tog-pw" onclick="togPw('cpOld',this)" aria-label="Show password"><i class="fas fa-eye"></i></button>
+      </div>
+      <div class="liw" style="margin-bottom:10px">
+        <i class="fas fa-key" aria-hidden="true"></i>
+        <input type="password" id="cpNew" class="li" placeholder="New Password (min 6 chars)" autocomplete="new-password" aria-label="New password">
+        <button type="button" class="tog-pw" onclick="togPw('cpNew',this)" aria-label="Show password"><i class="fas fa-eye"></i></button>
+      </div>
+      <div style="font-size:10px;color:var(--tx3);margin:-4px 0 10px 4px">Strength: <span id="pwStrength" style="color:var(--rd);font-weight:700">weak</span></div>
+      <div class="liw">
+        <i class="fas fa-check-double" aria-hidden="true"></i>
+        <input type="password" id="cpCon" class="li" placeholder="Confirm New Password" autocomplete="new-password" aria-label="Confirm new password">
+        <button type="button" class="tog-pw" onclick="togPw('cpCon',this)" aria-label="Show password"><i class="fas fa-eye"></i></button>
+      </div>
+    </div>
+    <div class="a-btns">
+      <button class="abtn cc" onclick="clA('aCPw')">Cancel</button>
+      <button class="abtn cg" onclick="doChgPwd()"><i class="fas fa-save" aria-hidden="true"></i> Update</button>
+    </div>
+  </div>
+</div>
+
+<div class="ao" id="aFPw" role="dialog" aria-modal="true" aria-labelledby="aFPwTitle">
+  <div class="ab" style="max-width:420px">
+    <div class="a-ic inf" aria-hidden="true"><i class="fas fa-unlock"></i></div>
+    <div class="a-tt" id="aFPwTitle">Reset Password</div>
+    <div class="a-ms">Enter your username and a new password. Password reset is local-only (no email verification available in offline mode).</div>
+    <div style="text-align:left;margin-bottom:14px">
+      <div class="liw" style="margin-bottom:10px">
+        <i class="fas fa-user" aria-hidden="true"></i>
+        <input type="text" id="fpUser" class="li" placeholder="Username" aria-label="Username">
+      </div>
+      <div class="liw">
+        <i class="fas fa-shield-halved" aria-hidden="true"></i>
+        <input type="password" id="fpNew" class="li" placeholder="New Password (min 6 chars)" aria-label="New password">
+        <button type="button" class="tog-pw" onclick="togPw('fpNew',this)" aria-label="Show password"><i class="fas fa-eye"></i></button>
+      </div>
+    </div>
+    <div class="a-btns">
+      <button class="abtn cc" onclick="clA('aFPw')">Cancel</button>
+      <button class="abtn cg" onclick="doResetPwd()"><i class="fas fa-unlock" aria-hidden="true"></i> Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Print Options Modal ===== -->
+<div class="mo" id="mPO" role="dialog" aria-modal="true" aria-labelledby="mPOTitle">
+  <div class="mb sm">
+    <div class="mh">
+      <h2 id="mPOTitle"><i class="fas fa-print" aria-hidden="true"></i> Print Options</h2>
+      <button class="mx" onclick="clM('mPO')" aria-label="Close print options">&times;</button>
+    </div>
+    <div class="po-opts">
+      <div class="po-opt" onclick="prSingle('customer')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')prSingle('customer')">
+        <div class="po-ic c1" aria-hidden="true"><i class="fas fa-user"></i></div>
+        <div class="po-tx"><h4>Customer Copy</h4><p>Full A4 page receipt</p></div>
+      </div>
+      <div class="po-opt" onclick="prSingle('owner')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')prSingle('owner')">
+        <div class="po-ic c2" aria-hidden="true"><i class="fas fa-building"></i></div>
+        <div class="po-tx"><h4>Owner Copy</h4><p>Full A4 page receipt</p></div>
+      </div>
+      <div class="po-opt" onclick="prBoth()" tabindex="0" role="button" onkeydown="if(event.key==='Enter')prBoth()">
+        <div class="po-ic c3" aria-hidden="true"><i class="fas fa-copy"></i></div>
+        <div class="po-tx"><h4>Both Copies</h4><p>Customer &amp; Owner on one A4</p></div>
+      </div>
+      <div class="po-opt" onclick="exportPDF('customer')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')exportPDF('customer')">
+        <div class="po-ic c1" aria-hidden="true"><i class="fas fa-file-pdf"></i></div>
+        <div class="po-tx"><h4>Export PDF (Customer)</h4><p>Download Customer copy as PDF</p></div>
+      </div>
+      <div class="po-opt" onclick="exportPDF('owner')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')exportPDF('owner')">
+        <div class="po-ic c2" aria-hidden="true"><i class="fas fa-file-pdf"></i></div>
+        <div class="po-tx"><h4>Export PDF (Owner)</h4><p>Download Owner copy as PDF</p></div>
+      </div>
+      <div class="po-opt" onclick="exportPDF('both')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')exportPDF('both')">
+        <div class="po-ic c3" aria-hidden="true"><i class="fas fa-file-pdf"></i></div>
+        <div class="po-tx"><h4>Export PDF (Both)</h4><p>Customer + Owner on one A4 PDF</p></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:14px"><button class="abtn btn-s btn-sm" onclick="clM('mPO')"><i class="fas fa-times" aria-hidden="true"></i> Cancel</button></div>
+  </div>
+</div>
+
+<!-- ===== Edit Modal ===== -->
+<div class="mo" id="mEd" role="dialog" aria-modal="true" aria-labelledby="mEdTitle">
+  <div class="mb md">
+    <div class="mh">
+      <h2 id="mEdTitle"><i class="fas fa-pen" aria-hidden="true"></i> Edit Record</h2>
+      <button class="mx" onclick="clM('mEd')" aria-label="Close edit">&times;</button>
+    </div>
+    <div id="edCt"></div>
+    <div class="ma">
+      <button class="abtn btn-s" onclick="clM('mEd')">Cancel</button>
+      <button class="abtn btn-p" onclick="svEdit()"><i class="fas fa-check" aria-hidden="true"></i> Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== View Modal ===== -->
+<div class="mo" id="mVw" role="dialog" aria-modal="true" aria-labelledby="mVwTitle">
+  <div class="mb md" style="max-width:600px">
+    <div class="mh">
+      <h2 id="mVwTitle"><i class="fas fa-eye" aria-hidden="true"></i> Receipt Preview</h2>
+      <button class="mx" onclick="clM('mVw')" aria-label="Close preview">&times;</button>
+    </div>
+    <div id="vwCt"></div>
+    <div class="ma">
+      <button class="abtn btn-b" onclick="clM('mVw');openPO(curId)"><i class="fas fa-print" aria-hidden="true"></i> Print</button>
+      <button class="abtn btn-s" onclick="clM('mVw')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Bin Modal ===== -->
+<div class="mo" id="mBin" role="dialog" aria-modal="true" aria-labelledby="mBinTitle">
+  <div class="mb lg">
+    <div class="mh">
+      <h2 id="mBinTitle"><i class="fas fa-recycle" aria-hidden="true"></i> Recycle Bin <span id="binCt2" style="font-size:11px;color:var(--tx2);font-weight:600"></span></h2>
+      <button class="mx" onclick="clM('mBin')" aria-label="Close bin">&times;</button>
+    </div>
+    <div id="binCt"></div>
+  </div>
+</div>
+
+<!-- ===== Tenant History Modal ===== -->
+<div class="mo" id="mTH" role="dialog" aria-modal="true" aria-labelledby="mTHTitle">
+  <div class="mb md" style="max-width:720px">
+    <div class="mh">
+      <h2 id="mTHTitle"><i class="fas fa-history" aria-hidden="true"></i> Tenant History</h2>
+      <button class="mx" onclick="clM('mTH')" aria-label="Close tenant history">&times;</button>
+    </div>
+    <div id="thCt"></div>
+    <div class="ma">
+      <button class="abtn btn-s" onclick="clM('mTH')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Audit Log Modal ===== -->
+<div class="mo" id="mAL" role="dialog" aria-modal="true" aria-labelledby="mALTitle">
+  <div class="mb lg">
+    <div class="mh">
+      <h2 id="mALTitle"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Audit &amp; Activity Log</h2>
+      <div style="display:flex;gap:6px">
+        <button class="abtn btn-d btn-xs" onclick="clearAuditLog()" title="Clear log"><i class="fas fa-trash" aria-hidden="true"></i> Clear</button>
+        <button class="mx" onclick="clM('mAL')" aria-label="Close audit log">&times;</button>
+      </div>
+    </div>
+    <div id="alCt"></div>
+  </div>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-brand">
+      <div class="hdr-logo" aria-hidden="true"><i class="fas fa-building"></i></div>
+      <span class="hdr-name">BIJOY VILLA</span>
+    </div>
+    <nav class="tabs" id="tabBar" aria-label="Main navigation"></nav>
+    <div class="hdr-acts">
+      <button class="hbtn" onclick="openAuditLog()" title="Audit Log" aria-label="Open audit log"><i class="fas fa-clipboard-list" aria-hidden="true"></i></button>
+      <button class="hbtn" onclick="openBin()" title="Recycle Bin" aria-label="Open recycle bin"><i class="fas fa-recycle" aria-hidden="true"></i><span class="badge" id="binBadge" style="display:none">0</span></button>
+      <button class="hbtn" id="thmBtn" onclick="togTheme()" title="Toggle Theme" aria-label="Toggle dark or light theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
+      <button class="hbtn" onclick="openA('aCPw')" title="Change Password" aria-label="Change password"><i class="fas fa-key" aria-hidden="true"></i></button>
+      <button class="hbtn" onclick="doLogout()" title="Logout" aria-label="Logout"><i class="fas fa-right-from-bracket" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="sess-bar" id="sessBar" aria-hidden="true"><span id="sessProg"></span></div>
+<main class="app" id="app" tabindex="-1"></main>
+
+<script>
+"use strict";
+/* ============================================================
+   BIJOY VILLA — Premium Rent Management System v3.0
+   Single-file enterprise upgrade. All original features
+   preserved + premium additions. No external runtime deps
+   beyond CDN libraries (QRCode, jsPDF, SheetJS, JsBarcode).
+   ============================================================ */
+
+/* ============ CONSTANTS ============ */
+const FLR = {'1A':'First Floor','2A':'Second Floor','2B':'Second Floor','3A':'Third Floor','3B':'Third Floor','4A':'Fourth Floor','4B':'Fourth Floor'};
+const FLATS = Object.keys(FLR);
+const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PAGES = [
+  {id:'dash', icon:'fa-th-large', label:'Dashboard'},
+  {id:'entry', icon:'fa-file-invoice-dollar', label:'Entry'},
+  {id:'records', icon:'fa-table-list', label:'Records'},
+  {id:'reports', icon:'fa-chart-bar', label:'Reports'},
+  {id:'settings', icon:'fa-cog', label:'Settings'}
+];
+const PMETH = ['Cash','Bank Transfer','bKash','Nagad','Rocket','Upay','Cheque','Other'];
+const PSTAT = ['Paid','Partial','Due','Overdue'];
+const PP = 15;                                  // records per page
+const SESSION_MS = 15 * 60 * 1000;              // 15 minutes
+const SESSION_WARN_MS = 30 * 1000;              // 30s warning
+const LOGIN_MAX_ATTEMPTS = 5;                   // 5 attempts
+const LOGIN_COOLDOWN_MS = 2 * 60 * 1000;        // 2 min lockout
+const AUTO_BACKUP_INTERVAL_MS = 5 * 60 * 1000;  // 5 min auto-backup
+const SEARCH_DEBOUNCE_MS = 250;
+const DEFAULT_USER = 'bijoy';
+const DEFAULT_PASS = 'villa2021';
+const APP_VERSION = '3.0.0';
+
+/* ============ STATE ============ */
+let db = [], bin = [], auditLog = [], autoBackups = [];
+let curId = null, dupId = null, curPage = 'dash', recPage = 1;
+let selSet = new Set();
+let sortBy = 'date', sortDir = -1;
+let sessTimer = null, sessWarnTimer = null, sessStart = 0;
+let _tt = null, _searchTimer = null, _chartRAF = null, _autoBackupTimer = null;
+let filters = {flat:'All', month:'All', year:'All', status:'All', q:''};
+let rptTab = 'monthly';
+let delTarget = null;        // 'bulk' | record id | null
+let binDelId = null;
+let rstFile = null;
+let loginAttempts = 0, loginLockUntil = 0;
+let _lastReceiptNum = 0;     // cached max receipt number for O(1) generation
+
+/* ============ INDEXEDDB WRAPPER ============ */
+const IDB = {
+  name: 'BijoyVillaDB', ver: 3, db: null,
+  init() {
+    return new Promise((res, rej) => {
+      if (!('indexedDB' in window)) { rej(new Error('IndexedDB not supported')); return; }
+      const r = indexedDB.open(this.name, this.ver);
+      r.onupgradeneeded = e => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains('records')) d.createObjectStore('records', {keyPath:'id'});
+        if (!d.objectStoreNames.contains('bin')) d.createObjectStore('bin', {keyPath:'id'});
+        if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', {keyPath:'key'});
+        if (!d.objectStoreNames.contains('audit')) d.createObjectStore('audit', {keyPath:'id'});
+        if (!d.objectStoreNames.contains('autobk')) d.createObjectStore('autobk', {keyPath:'id'});
+      };
+      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  _tx(store, mode) { return this.db.transaction(store, mode).objectStore(store); },
+  getAll(s) {
+    return new Promise((res, rej) => {
+      const r = this._tx(s, 'readonly').getAll();
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  },
+  put(s, d) {
+    return new Promise((res, rej) => {
+      const r = this._tx(s, 'readwrite').put(d);
+      r.onsuccess = () => res();
+      r.onerror = () => rej(r.error);
+    });
+  },
+  del(s, id) {
+    return new Promise((res, rej) => {
+      const r = this._tx(s, 'readwrite').delete(id);
+      r.onsuccess = () => res();
+      r.onerror = () => rej(r.error);
+    });
+  },
+  clear(s) {
+    return new Promise((res, rej) => {
+      const r = this._tx(s, 'readwrite').clear();
+      r.onsuccess = () => res();
+      r.onerror = () => rej(r.error);
+    });
+  },
+  getM(k) {
+    return new Promise((res, rej) => {
+      const r = this._tx('meta', 'readonly').get(k);
+      r.onsuccess = () => res(r.result ? r.result.val : undefined);
+      r.onerror = () => rej(r.error);
+    });
+  },
+  setM(k, v) {
+    return new Promise((res, rej) => {
+      const r = this._tx('meta', 'readwrite').put({key:k, val:v});
+      r.onsuccess = () => res();
+      r.onerror = () => rej(r.error);
+    });
+  }
+};
+
+/* ============ UTILITIES ============ */
+const $ = id => document.getElementById(id);
+const esc = s => { const d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
+const tS = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const gN = id => { const el = $(id); return el ? (parseFloat(el.value) || 0) : 0; };
+const fmtN = n => (Number(n) || 0).toLocaleString('en-IN');
+const fmtM = n => {
+  n = Number(n) || 0;
+  if (n >= 1e7) return (n / 1e7).toFixed(2) + ' Cr';
+  if (n >= 1e5) return (n / 1e5).toFixed(2) + ' L';
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+  return String(n);
+};
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+
+/** Number to words (Bangladeshi system: Crore / Lakh / Thousand) */
+function nW(n) {
+  n = Math.floor(Math.abs(Number(n) || 0));
+  if (!n) return 'Zero Taka Only';
+  const a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  const tw = n => n < 20 ? a[n] : b[Math.floor(n / 10)] + (n % 10 ? ' ' + a[n % 10] : '');
+  const th = n => n >= 100 ? a[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' And ' + tw(n % 100) : '') : tw(n);
+  let w = '';
+  if (n >= 1e7) { w += th(Math.floor(n / 1e7)) + ' Crore '; n %= 1e7; }
+  if (n >= 1e5) { w += tw(Math.floor(n / 1e5)) + ' Lakh '; n %= 1e5; }
+  if (n >= 1e3) { w += tw(Math.floor(n / 1e3)) + ' Thousand '; n %= 1e3; }
+  if (n > 0) w += th(n);
+  return w.trim() + ' Taka Only';
+}
+
+/** Generate a unique ID (uses crypto.randomUUID when available) */
+function genId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+}
+
+/** Compute total from form fields with given prefix (f or e) */
+function calcT(pfx) {
+  const t = gN(pfx + 'HR') + gN(pfx + 'GB') + gN(pfx + 'WB') + gN(pfx + 'EB') + gN(pfx + 'OT')
+          - gN(pfx + 'Adv') - gN(pfx + 'Disc') - gN(pfx + 'Late') + gN(pfx + 'Due');
+  const safe = Math.max(0, t);
+  const el = $(pfx + 'TA');
+  if (el) el.value = 'Tk ' + fmtN(safe);
+  return safe;
+}
+
+/** Format date dd/mm/yyyy from yyyy-mm-dd */
+function fD(d) {
+  if (!d) return '';
+  const p = String(d).split('-');
+  return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : d;
+}
+
+/** Highlight search term in text (escaped) */
+function hT(t, q) {
+  if (!q || !t) return esc(t || '');
+  const s = esc(t), sq = esc(q);
+  try {
+    return s.replace(new RegExp('(' + sq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
+  } catch (e) { return s; }
+}
+
+/** Debounce helper */
+function debounce(fn, ms) {
+  let t = null;
+  return function(...args) {
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(this, args), ms);
+  };
+}
+
+/** Validate Bangladeshi phone format (01XXXXXXXXX) */
+function validatePhone(p) {
+  if (!p) return true; // optional
+  const digits = p.replace(/\D/g, '');
+  return /^01\d{9}$/.test(digits);
+}
+
+/** Format phone as 01XXX-XXXXXX while typing */
+function formatPhone(v) {
+  v = (v || '').replace(/\D/g, '').slice(0, 11);
+  if (v.length > 5) return v.slice(0, 5) + '-' + v.slice(5);
+  return v;
+}
+
+/** Password strength 0-4 */
+function pwStrength(p) {
+  if (!p) return 0;
+  let s = 0;
+  if (p.length >= 6) s++;
+  if (p.length >= 10) s++;
+  if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++;
+  if (/\d/.test(p) && /[^A-Za-z0-9]/.test(p)) s++;
+  return s;
+}
+
+/* ============ CRYPTO (SHA-256 + salt via Web Crypto) ============ */
+async function sha256(text) {
+  const buf = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function randSalt(len = 16) {
+  const arr = new Uint8Array(len);
+  crypto.getRandomValues(arr);
+  return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function hashPassword(plain, salt) {
+  salt = salt || randSalt();
+  const hash = await sha256(salt + ':' + plain);
+  return { hash, salt };
+}
+async function verifyPassword(plain, storedHash, salt) {
+  if (!storedHash) return false;
+  const hash = await sha256(salt + ':' + plain);
+  // constant-time-ish compare
+  if (hash.length !== storedHash.length) return false;
+  let diff = 0;
+  for (let i = 0; i < hash.length; i++) diff |= hash.charCodeAt(i) ^ storedHash.charCodeAt(i);
+  return diff === 0;
+}
+
+/* ============ AUDIT LOG ============ */
+async function addAudit(action, meta) {
+  const entry = {
+    id: genId(),
+    action,                                  // create | update | delete | restore | login | logout | backup | restore_db | reset | export | print
+    meta: meta || '',
+    user: 'admin',
+    ts: Date.now()
+  };
+  auditLog.unshift(entry);
+  if (auditLog.length > 500) auditLog.length = 500; // cap
+  try { await IDB.put('audit', entry); } catch (e) { console.warn('audit save failed', e); }
+}
+function fmtAuditRel(ts) {
+  const diff = Date.now() - ts;
+  if (diff < 60_000) return Math.floor(diff / 1000) + 's ago';
+  if (diff < 3600_000) return Math.floor(diff / 60_000) + 'm ago';
+  if (diff < 86400_000) return Math.floor(diff / 3600_000) + 'h ago';
+  return new Date(ts).toLocaleDateString() + ' ' + new Date(ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+function auditIcon(a) {
+  switch (a) {
+    case 'create': return {cls:'create', ic:'fa-plus'};
+    case 'update': return {cls:'update', ic:'fa-pen'};
+    case 'delete': return {cls:'delete', ic:'fa-trash'};
+    case 'restore': return {cls:'restore', ic:'fa-undo'};
+    case 'login': return {cls:'login', ic:'fa-right-to-bracket'};
+    case 'logout': return {cls:'logout', ic:'fa-right-from-bracket'};
+    case 'backup': return {cls:'backup', ic:'fa-download'};
+    case 'restore_db': return {cls:'restore', ic:'fa-upload'};
+    case 'reset': return {cls:'delete', ic:'fa-database'};
+    case 'export': return {cls:'backup', ic:'fa-file-export'};
+    case 'print': return {cls:'login', ic:'fa-print'};
+    default: return {cls:'login', ic:'fa-info'};
+  }
+}
+
+/* ============ TOAST ============ */
+function toast(t, m) {
+  const el = $('toast');
+  const ic = {ok:'fa-check-circle', er:'fa-times-circle', wa:'fa-exclamation-triangle', inf:'fa-info-circle'};
+  el.className = t + ' show';
+  el.innerHTML = '<i class="fas ' + (ic[t] || ic.inf) + '" aria-hidden="true"></i> ' + esc(m);
+  clearTimeout(_tt);
+  _tt = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ============ ALERTS & MODALS ============ */
+let _lastFocus = null;
+function openA(id) {
+  _lastFocus = document.activeElement;
+  const el = $(id);
+  el.classList.add('open');
+  // Focus first button
+  setTimeout(() => {
+    const btn = el.querySelector('button.abtn:not(.cc), button.lbtn, input.li');
+    if (btn) btn.focus();
+  }, 50);
+}
+function clA(id) {
+  $(id).classList.remove('open');
+  if (_lastFocus && _lastFocus.focus) _lastFocus.focus();
+}
+function openM(id) {
+  _lastFocus = document.activeElement;
+  const el = $(id);
+  el.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    const focusable = el.querySelector('button, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    if (focusable) focusable.focus();
+  }, 50);
+}
+function clM(id) {
+  $(id).classList.remove('open');
+  document.body.style.overflow = '';
+  if (_lastFocus && _lastFocus.focus) _lastFocus.focus();
+}
+function openPO(id) {
+  if (!id) { toast('wa', 'Select a record first'); return; }
+  curId = id;
+  openM('mPO');
+}
+
+/** Toggle password visibility */
+function togPw(inputId, btn) {
+  const inp = $(inputId);
+  if (!inp) return;
+  const isPw = inp.type === 'password';
+  inp.type = isPw ? 'text' : 'password';
+  btn.innerHTML = isPw ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+  btn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+}
+
+/* ============ AUTH ============ */
+async function ensureDefaultCreds() {
+  let user = await IDB.getM('username');
+  if (!user) { user = DEFAULT_USER; await IDB.setM('username', user); }
+  let pwdHash = await IDB.getM('pwdHash');
+  if (!pwdHash) {
+    // Migrate from plaintext or set default
+    const { hash, salt } = await hashPassword(DEFAULT_PASS);
+    await IDB.setM('pwdHash', hash);
+    await IDB.setM('pwdSalt', salt);
+  }
+  return user;
+}
+
+async function doLogin() {
+  const u = $('lgU').value.trim();
+  const p = $('lgP').value;
+
+  // Check lockout
+  if (loginLockUntil > Date.now()) {
+    const wait = Math.ceil((loginLockUntil - Date.now()) / 1000);
+    const e = $('lgErr');
+    e.textContent = 'Too many attempts. Try again in ' + wait + 's.';
+    e.classList.add('show');
+    return;
+  }
+
+  if (!u || !p) {
+    const e = $('lgErr');
+    e.textContent = 'Enter username and password';
+    e.classList.add('show');
+    return;
+  }
+
+  const btn = $('lgBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+
+  try {
+    const storedUser = await IDB.getM('username') || DEFAULT_USER;
+    const storedHash = await IDB.getM('pwdHash');
+    const storedSalt = await IDB.getM('pwdSalt');
+
+    // Backward-compat: if no hash but plaintext password exists, migrate
+    let ok = false;
+    if (storedHash && storedSalt) {
+      ok = (u === storedUser) && await verifyPassword(p, storedHash, storedSalt);
+    } else {
+      // Legacy plaintext
+      const legacyPwd = await IDB.getM('password') || DEFAULT_PASS;
+      ok = (u === storedUser) && (p === legacyPwd);
+      if (ok) {
+        // Migrate to hash
+        const { hash, salt } = await hashPassword(p);
+        await IDB.setM('pwdHash', hash);
+        await IDB.setM('pwdSalt', salt);
+        await IDB.setM('password', undefined); // remove legacy
+      }
+    }
+
+    if (ok) {
+      loginAttempts = 0;
+      $('lgErr').classList.remove('show');
+      $('lgAtt').classList.remove('show');
+      $('lgScr').classList.add('hide');
+      sessionStorage.setItem('bv_a', '1');
+      sessionStorage.setItem('bv_t', String(Date.now()));
+      await addAudit('login', 'User signed in');
+      resetSess();
+      renderApp();
+      startAutoBackup();
+    } else {
+      loginAttempts++;
+      const remain = LOGIN_MAX_ATTEMPTS - loginAttempts;
+      if (loginAttempts >= LOGIN_MAX_ATTEMPTS) {
+        loginLockUntil = Date.now() + LOGIN_COOLDOWN_MS;
+        const e = $('lgErr');
+        e.textContent = 'Too many failed attempts. Locked for 2 minutes.';
+        e.classList.add('show');
+        $('lgAtt').classList.remove('show');
+        await addAudit('login', 'Login locked after 5 failed attempts (user: ' + u + ')');
+      } else {
+        const e = $('lgErr');
+        e.textContent = 'Invalid username or password!';
+        e.classList.add('show');
+        const att = $('lgAtt');
+        att.textContent = remain + ' attempt' + (remain === 1 ? '' : 's') + ' remaining';
+        att.classList.add('show');
+      }
+      $('lgP').value = '';
+      // Shake login card
+      const lc = document.querySelector('.lc');
+      if (lc) { lc.style.animation = 'none'; void lc.offsetWidth; lc.style.animation = 'pu .5s, shk .3s .5s'; }
+    }
+  } catch (err) {
+    console.error(err);
+    toast('er', 'Login error: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-right-to-bracket"></i> UNLOCK';
+  }
+}
+
+function doLogout(silent) {
+  if (!silent) { try { addAudit('logout', 'User signed out'); } catch(e){} }
+  sessionStorage.removeItem('bv_a');
+  sessionStorage.removeItem('bv_t');
+  clearTimeout(sessTimer);
+  clearTimeout(sessWarnTimer);
+  $('lgScr').classList.remove('hide');
+  $('lgU').value = '';
+  $('lgP').value = '';
+  $('lgErr').classList.remove('show');
+  $('lgAtt').classList.remove('show');
+  stopAutoBackup();
+}
+
+async function showForgot() {
+  $('fpUser').value = '';
+  $('fpNew').value = '';
+  openA('aFPw');
+}
+
+async function doChgPwd() {
+  const o = $('cpOld').value;
+  const n = $('cpNew').value;
+  const c = $('cpCon').value;
+
+  const storedHash = await IDB.getM('pwdHash');
+  const storedSalt = await IDB.getM('pwdSalt');
+
+  // Verify old password (hash or legacy plaintext)
+  let oldOk = false;
+  if (storedHash && storedSalt) oldOk = await verifyPassword(o, storedHash, storedSalt);
+  else {
+    const legacy = await IDB.getM('password') || DEFAULT_PASS;
+    oldOk = (o === legacy);
+  }
+  if (!oldOk) { toast('er', 'Current password incorrect!'); return; }
+  if (n.length < 6) { toast('er', 'New password must be at least 6 characters!'); return; }
+  if (n !== c) { toast('er', 'Passwords do not match!'); return; }
+
+  const { hash, salt } = await hashPassword(n);
+  await IDB.setM('pwdHash', hash);
+  await IDB.setM('pwdSalt', salt);
+  await IDB.setM('password', undefined);
+  await addAudit('update', 'Password changed');
+  clA('aCPw');
+  $('cpOld').value = ''; $('cpNew').value = ''; $('cpCon').value = '';
+  toast('ok', 'Password changed successfully!');
+}
+
+async function doResetPwd() {
+  const u = $('fpUser').value.trim();
+  const n = $('fpNew').value;
+  const usr = await IDB.getM('username') || DEFAULT_USER;
+  if (u !== usr) { toast('er', 'Username not found!'); return; }
+  if (n.length < 6) { toast('er', 'Password must be at least 6 characters!'); return; }
+  const { hash, salt } = await hashPassword(n);
+  await IDB.setM('pwdHash', hash);
+  await IDB.setM('pwdSalt', salt);
+  await IDB.setM('password', undefined);
+  await addAudit('update', 'Password reset via forgot-password');
+  clA('aFPw');
+  toast('ok', 'Password reset! You can now login.');
+}
+
+/* ============ SESSION TIMEOUT ============ */
+function resetSess() {
+  // Only run if logged in
+  if (sessionStorage.getItem('bv_a') !== '1') return;
+  clearTimeout(sessTimer);
+  clearTimeout(sessWarnTimer);
+  sessStart = Date.now();
+  const bar = $('sessBar');
+  bar.classList.remove('warn');
+  bar.classList.add('show');
+  updateSessBar();
+  sessWarnTimer = setTimeout(() => {
+    bar.classList.add('warn');
+    toast('wa', 'Session expiring in 30s — click anywhere to stay');
+    sessTimer = setTimeout(() => {
+      doLogout(true);
+      openA('aLogout');
+    }, SESSION_WARN_MS);
+  }, SESSION_MS - SESSION_WARN_MS);
+}
+function updateSessBar() {
+  if (sessStart === 0) return;
+  const elapsed = Date.now() - sessStart;
+  const ratio = clamp(1 - elapsed / SESSION_MS, 0, 1);
+  const prog = $('sessProg');
+  if (prog) prog.style.transform = 'scaleX(' + ratio + ')';
+  if (ratio > 0 && sessionStorage.getItem('bv_a') === '1') {
+    setTimeout(updateSessBar, 1000);
+  }
+}
+function startSess() { resetSess(); }
+
+// Passive activity listeners (don't reset on every event — throttle)
+let _lastActReset = 0;
+function _activityReset() {
+  const now = Date.now();
+  if (now - _lastActReset < 5000) return; // throttle: max once per 5s
+  _lastActReset = now;
+  resetSess();
+}
+document.addEventListener('mousemove', _activityReset, { passive: true });
+document.addEventListener('keydown', _activityReset, { passive: true });
+document.addEventListener('click', _activityReset, { passive: true });
+document.addEventListener('scroll', _activityReset, { passive: true });
+document.addEventListener('touchstart', _activityReset, { passive: true });
+
+/* ============ THEME ============ */
+async function togTheme() {
+  const h = document.documentElement;
+  const b = $('thmBtn');
+  const t = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  h.setAttribute('data-theme', t);
+  b.innerHTML = t === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+  await IDB.setM('theme', t);
+  if (curPage === 'dash') scheduleChart();
+}
+async function loadTheme() {
+  const t = await IDB.getM('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  const b = $('thmBtn');
+  if (b) b.innerHTML = t === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+}
+
+/* ============ DATA LOAD / SAVE ============ */
+async function loadDB() {
+  db = await IDB.getAll('records');
+  bin = await IDB.getAll('bin');
+  auditLog = (await IDB.getAll('audit')).sort((a, b) => b.ts - a.ts);
+  autoBackups = await IDB.getAll('autobk');
+  migDB();
+  // Cache max receipt number
+  _lastReceiptNum = 0;
+  db.forEach(r => {
+    const n = parseInt((r.receiptNo || '').replace('BV-', '')) || 0;
+    if (n > _lastReceiptNum) _lastReceiptNum = n;
+  });
+  bin.forEach(r => {
+    const n = parseInt((r.receiptNo || '').replace('BV-', '')) || 0;
+    if (n > _lastReceiptNum) _lastReceiptNum = n;
+  });
+}
+async function saveRec(r) { await IDB.put('records', r); }
+async function saveBin(r) { await IDB.put('bin', r); }
+async function delRec(id) { await IDB.del('records', id); }
+async function delBinR(id) { await IDB.del('bin', id); }
+
+/** Migrate / normalize record fields (preserves all original logic) */
+function migDB() {
+  const fw = r => {
+    ['houseRent','gasBill','waterBill','electricityBill','others','totalAmount','advance','discount','lateFee','due','prevDue']
+      .forEach(k => { if (r[k] === undefined || r[k] === null) r[k] = 0; });
+    if (!r.floorNo) r.floorNo = FLR[r.flatNo] || '';
+    if (!r.phone) r.phone = '';
+    if (!r.rentMonth) r.rentMonth = '';
+    if (!r.payMethod) r.payMethod = 'Cash';
+    if (!r.payStatus) r.payStatus = 'Paid';
+    if (!r.transId) r.transId = '';
+    if (!r.notes) r.notes = '';
+    if (!r.photo) r.photo = '';
+    if (!r.createdAt) r.createdAt = Date.now();
+    if (!r.id) r.id = genId();
+    if (!r.receiptNo) r.receiptNo = genRN();
+  };
+  db.forEach(fw);
+  bin.forEach(fw);
+}
+
+/* ============ AUTO BACKUP ============ */
+function startAutoBackup() {
+  stopAutoBackup();
+  _autoBackupTimer = setInterval(doAutoBackup, AUTO_BACKUP_INTERVAL_MS);
+  // Also backup on each save (debounced via the same timer tick naturally)
+}
+function stopAutoBackup() {
+  if (_autoBackupTimer) { clearInterval(_autoBackupTimer); _autoBackupTimer = null; }
+}
+async function doAutoBackup() {
+  try {
+    const snapshot = {
+      id: 'auto_' + tS() + '_' + Date.now(),
+      ts: Date.now(),
+      version: 3,
+      records: db,
+      bin: bin
+    };
+    await IDB.put('autobk', snapshot);
+    autoBackups.unshift(snapshot);
+    // Keep last 10 auto-backups
+    autoBackups.sort((a, b) => b.ts - a.ts);
+    if (autoBackups.length > 10) {
+      const old = autoBackups.slice(10);
+      autoBackups = autoBackups.slice(0, 10);
+      for (const o of old) { try { await IDB.del('autobk', o.id); } catch (e) {} }
+    }
+  } catch (e) { console.warn('auto-backup failed', e); }
+}
+
+/* ============ FILE PREVIEW ============ */
+function prevFile(inp, pid) {
+  const f = inp.files[0];
+  if (!f) return;
+  // Validate type & size
+  if (!f.type.startsWith('image/')) { toast('er', 'Only image files allowed'); inp.value = ''; return; }
+  if (f.size > 5 * 1024 * 1024) { toast('er', 'Image must be under 5MB'); inp.value = ''; return; }
+  const prev = $(pid);
+  if (prev) {
+    const rd = new FileReader();
+    rd.onload = e => { prev.src = e.target.result; prev.style.display = 'block'; };
+    rd.readAsDataURL(f);
+  }
+  const fn = inp.parentElement.querySelector('.fn');
+  if (fn) fn.textContent = f.name;
+}
+
+/* ============ APP RENDER ============ */
+function renderApp() {
+  renderTabs();
+  renderPage();
+  setTimeout(animCards, 50);
+  updateBinBadge();
+}
+function renderTabs() {
+  $('tabBar').innerHTML = PAGES.map(p =>
+    `<button class="tab${curPage === p.id ? ' act' : ''}" onclick="swPage('${p.id}')" aria-current="${curPage === p.id ? 'page' : 'false'}" aria-label="${p.label}"><i class="fas ${p.icon}" aria-hidden="true"></i> <span class="tab-l">${p.label}</span></button>`
+  ).join('');
+}
+function swPage(id) {
+  curPage = id;
+  recPage = 1;
+  selSet.clear();
+  renderTabs();
+  renderPage();
+  setTimeout(animCards, 50);
+}
+function renderPage() {
+  const a = $('app');
+  switch (curPage) {
+    case 'dash':     a.innerHTML = rDash();     scheduleChart(); break;
+    case 'entry':    a.innerHTML = rEntry();    break;
+    case 'records':  a.innerHTML = rRecords();  break;
+    case 'reports':  a.innerHTML = rReports();  break;
+    case 'settings': a.innerHTML = rSettings(); break;
+  }
+}
+function animCards() {
+  document.querySelectorAll('.sc').forEach((c, i) => {
+    setTimeout(() => c.classList.add('vis'), i * 70);
+  });
+}
+function updateBinBadge() {
+  const b = $('binBadge');
+  if (!b) return;
+  if (bin.length > 0) {
+    b.textContent = bin.length > 99 ? '99+' : bin.length;
+    b.style.display = 'flex';
+  } else {
+    b.style.display = 'none';
+  }
+}
+
+/* ============ RECEIPT NUMBER GENERATOR (cached) ============ */
+function genRN() {
+  _lastReceiptNum++;
+  return 'BV-' + String(_lastReceiptNum).padStart(4, '0');
+}
+
+/* ============ DASHBOARD ============ */
+function getStats() {
+  const now = new Date(), cm = MN[now.getMonth()], cy = String(now.getFullYear());
+  let tc = 0, td = 0, to = 0, tp = 0, mc = 0, mr = 0;
+  const fm = {};
+  const statusMap = {Paid: 0, Partial: 0, Due: 0, Overdue: 0};
+  db.forEach(r => {
+    tc += r.totalAmount || 0;
+    if (r.payStatus === 'Due') td += r.totalAmount || 0;
+    if (r.payStatus === 'Overdue') to += r.totalAmount || 0;
+    if (r.payStatus === 'Partial') tp += r.totalAmount || 0;
+    if (statusMap[r.payStatus] !== undefined) statusMap[r.payStatus]++;
+    if (r.rentMonth === cm && String(r.date || '').startsWith(cy)) { mc += r.totalAmount || 0; mr++; }
+    if (!fm[r.flatNo]) fm[r.flatNo] = 0;
+    fm[r.flatNo] += r.totalAmount || 0;
+  });
+  const af = Object.keys(fm).length, ar = db.length ? tc / db.length : 0;
+  return { tc, td, to, tp, mc, mr, af, ar, fm, statusMap };
+}
+
+/** Get list of tenants with due/overdue status this month (for reminders widget) */
+function getDueReminders() {
+  const now = new Date();
+  const cm = MN[now.getMonth()];
+  return db.filter(r => (r.payStatus === 'Due' || r.payStatus === 'Overdue'))
+    .sort((a, b) => (a.payStatus === 'Overdue' ? -1 : 0) - (b.payStatus === 'Overdue' ? -1 : 0))
+    .slice(0, 8);
+}
+
+function rDash() {
+  const s = getStats();
+  const recent = [...db].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 8);
+  const due = getDueReminders();
+
+  const rh = recent.map(r =>
+    `<tr><td><i class="fas fa-file-invoice" aria-hidden="true"></i>${esc(r.receiptNo)}</td><td>${esc(r.ownerName)} <span style="color:var(--tx3);font-size:10px">(${esc(r.flatNo)})</span></td></tr>`
+  ).join('') || '<tr><td colspan="2" style="text-align:center;padding:24px;color:var(--tx3)"><i class="fas fa-inbox" style="font-size:24px;display:block;margin-bottom:8px;opacity:.3" aria-hidden="true"></i>No Records Yet</td></tr>';
+
+  // Payment status donut data
+  const totalStatus = s.statusMap.Paid + s.statusMap.Partial + s.statusMap.Due + s.statusMap.Overdue || 1;
+  const paidPct = (s.statusMap.Paid / totalStatus * 100).toFixed(0);
+  const partialPct = (s.statusMap.Partial / totalStatus * 100).toFixed(0);
+  const duePct = (s.statusMap.Due / totalStatus * 100).toFixed(0);
+  const overduePct = (s.statusMap.Overdue / totalStatus * 100).toFixed(0);
+
+  // Due reminders HTML
+  const dueHtml = due.length ? due.map(r => {
+    const cls = r.payStatus === 'Overdue' ? 'ov' : 'du';
+    const ic = r.payStatus === 'Overdue' ? 'fa-exclamation-circle' : 'fa-clock';
+    return `<div class="due-item">
+      <div class="di-ic ${cls}"><i class="fas ${ic}" aria-hidden="true"></i></div>
+      <div class="di-tx">
+        <div class="di-nm">${esc(r.ownerName)} <span style="color:var(--tx3);font-size:11px">(${esc(r.flatNo)})</span></div>
+        <div class="di-info">${esc(r.rentMonth)} · ${fD(r.date)} · ${esc(r.payStatus)}</div>
+      </div>
+      <div class="di-amt">Tk ${fmtN(r.totalAmount)}</div>
+    </div>`;
+  }).join('') : '<div class="nd" style="padding:24px"><i class="fas fa-check-circle" aria-hidden="true"></i><h3>All Clear!</h3><p>No due or overdue payments</p></div>';
+
+  return `<div class="sg">
+    <div class="sc s1"><div class="sc-i"><i class="fas fa-money-bill-wave" aria-hidden="true"></i></div><div class="sc-l">Total Collected</div><div class="sc-v">Tk ${fmtN(s.tc)}</div><div class="sc-c" aria-hidden="true">$</div></div>
+    <div class="sc s2"><div class="sc-i"><i class="fas fa-calendar-check" aria-hidden="true"></i></div><div class="sc-l">This Month</div><div class="sc-v">Tk ${fmtN(s.mc)}</div><div class="sc-c" aria-hidden="true">M</div></div>
+    <div class="sc s3"><div class="sc-i"><i class="fas fa-home" aria-hidden="true"></i></div><div class="sc-l">Active Flats</div><div class="sc-v">${s.af}</div><div class="sc-c" aria-hidden="true">H</div></div>
+    <div class="sc s4"><div class="sc-i"><i class="fas fa-chart-line" aria-hidden="true"></i></div><div class="sc-l">Avg. Rent</div><div class="sc-v">Tk ${fmtN(Math.round(s.ar))}</div><div class="sc-c" aria-hidden="true">A</div></div>
+    <div class="sc s5"><div class="sc-i"><i class="fas fa-exclamation-circle" aria-hidden="true"></i></div><div class="sc-l">Total Due</div><div class="sc-v">Tk ${fmtN(s.td)}</div><div class="sc-c" aria-hidden="true">!</div></div>
+    <div class="sc s6"><div class="sc-i"><i class="fas fa-clock" aria-hidden="true"></i></div><div class="sc-l">Overdue</div><div class="sc-v">Tk ${fmtN(s.to)}</div><div class="sc-c" aria-hidden="true">O</div></div>
+  </div>
+
+  <div class="cg">
+    <div class="ch">
+      <div class="ch-t"><i class="fas fa-chart-bar" aria-hidden="true"></i> Monthly Collection (Last 12 Months)</div>
+      <canvas id="dashChart" height="240" role="img" aria-label="Bar chart showing monthly collection for the last 12 months"></canvas>
+      <div class="ch-legend" aria-hidden="true"><span><i style="background:linear-gradient(180deg,#F5D060,#B8960C)"></i> Monthly Collection</span></div>
+    </div>
+    <div class="ch">
+      <div class="ch-t"><i class="fas fa-chart-pie" aria-hidden="true"></i> Payment Status</div>
+      <canvas id="statusChart" height="200" role="img" aria-label="Donut chart showing payment status breakdown"></canvas>
+      <div class="ch-legend" aria-hidden="true">
+        <span><i style="background:#34D399"></i> Paid ${paidPct}%</span>
+        <span><i style="background:#FBBF24"></i> Partial ${partialPct}%</span>
+        <span><i style="background:#60A5FA"></i> Due ${duePct}%</span>
+        <span><i style="background:#F87171"></i> Overdue ${overduePct}%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="ch" style="padding:0;overflow:hidden">
+      <div style="padding:14px 14px 8px"><div class="ch-t" style="margin-bottom:0"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Recent Activity</div></div>
+      <div style="overflow-y:auto;max-height:260px"><table class="ft"><thead><tr><th>Receipt</th><th>Tenant</th></tr></thead><tbody>${rh}</tbody></table></div>
+    </div>
+    <div class="ch">
+      <div class="ch-t"><i class="fas fa-bell" aria-hidden="true"></i> Due Reminders</div>
+      <div class="due-list">${dueHtml}</div>
+    </div>
+  </div>`;
+}
+
+/* ============ CHART (rAF-throttled, device-pixel-ratio aware) ============ */
+function scheduleChart() {
+  if (_chartRAF) cancelAnimationFrame(_chartRAF);
+  _chartRAF = requestAnimationFrame(() => {
+    initChart();
+    initStatusChart();
+    _chartRAF = null;
+  });
+}
+
+function initChart() {
+  const cv = $('dashChart');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const parentW = cv.parentElement.clientWidth - 36;
+  const w = Math.max(280, parentW);
+  cv.width = w * dpr; cv.height = 240 * dpr;
+  cv.style.width = w + 'px'; cv.style.height = '240px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, 240);
+
+  const now = new Date();
+  const months = [], values = [];
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const m = MN[d.getMonth()], y = String(d.getFullYear());
+    months.push(m.substring(0, 3));
+    let t = 0;
+    db.forEach(r => { if (r.rentMonth === m && String(r.date || '').startsWith(y)) t += r.totalAmount || 0; });
+    values.push(t);
+  }
+  const mx = Math.max(...values, 1);
+  const padL = 44, padR = 12, padT = 18, padB = 28;
+  const cw = w - padL - padR;
+  const ch = 240 - padT - padB;
+  const bw = Math.max(8, (cw / 12) - 8);
+  const gap = (cw - bw * 12) / 13;
+  const dk = document.documentElement.getAttribute('data-theme') !== 'light';
+  const gc = dk ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.07)';
+  const tc2 = dk ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.55)';
+  const gdColor = dk ? 'rgba(201,168,76,.15)' : 'rgba(139,105,20,.10)';
+
+  // Grid + Y-axis labels
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (ch / 4) * i;
+    ctx.strokeStyle = gc; ctx.lineWidth = .5;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.fillStyle = tc2; ctx.font = '10px Poppins';
+    ctx.textAlign = 'right';
+    const v = mx - (mx / 4) * i;
+    ctx.fillText(v >= 1000 ? fmtM(v) : Math.round(v), padL - 6, y + 3);
+  }
+
+  // Bars
+  months.forEach((m, i) => {
+    const x = padL + gap + (bw + gap) * i;
+    const bh = Math.max(2, (values[i] / mx) * ch);
+    const grd = ctx.createLinearGradient(x, padT + ch - bh, x, padT + ch);
+    grd.addColorStop(0, '#F5D060');
+    grd.addColorStop(1, '#B8960C');
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, padT + ch - bh, bw, bh, 4);
+    else ctx.rect(x, padT + ch - bh, bw, bh);
+    ctx.fill();
+    // Hover glow on max bar
+    if (values[i] === mx && mx > 0) {
+      ctx.fillStyle = gdColor;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x - 2, padT + ch - bh - 2, bw + 4, bh + 4, 6);
+      ctx.fill();
+    }
+    // X-axis labels
+    ctx.fillStyle = tc2; ctx.font = '9px Poppins';
+    ctx.textAlign = 'center';
+    ctx.fillText(m, x + bw / 2, padT + ch + 14);
+    // Value labels on bars
+    if (values[i] > 0) {
+      ctx.fillStyle = dk ? '#fff' : '#1a1a1a';
+      ctx.font = 'bold 9px Poppins';
+      ctx.fillText(values[i] >= 1000 ? fmtM(values[i]) : Math.round(values[i]), x + bw / 2, padT + ch - bh - 4);
+    }
+  });
+}
+
+function initStatusChart() {
+  const cv = $('statusChart');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const parentW = cv.parentElement.clientWidth - 36;
+  const w = Math.max(200, parentW);
+  cv.width = w * dpr; cv.height = 200 * dpr;
+  cv.style.width = w + 'px'; cv.style.height = '200px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, 200);
+
+  const s = getStats();
+  const data = [
+    { v: s.statusMap.Paid, color: '#34D399' },
+    { v: s.statusMap.Partial, color: '#FBBF24' },
+    { v: s.statusMap.Due, color: '#60A5FA' },
+    { v: s.statusMap.Overdue, color: '#F87171' }
+  ];
+  const total = data.reduce((s, d) => s + d.v, 0) || 1;
+  const cx = w / 2, cy = 100, rOuter = Math.min(w, 200) / 2 - 16, rInner = rOuter * 0.62;
+
+  let angle = -Math.PI / 2;
+  data.forEach(d => {
+    if (d.v === 0) return;
+    const slice = (d.v / total) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rOuter, angle, angle + slice);
+    ctx.arc(cx, cy, rInner, angle + slice, angle, true);
+    ctx.closePath();
+    ctx.fillStyle = d.color;
+    ctx.fill();
+    angle += slice;
+  });
+  // Center text
+  ctx.fillStyle = document.documentElement.getAttribute('data-theme') !== 'light' ? '#F5F0E8' : '#1C1917';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 22px Poppins';
+  ctx.fillText(String(total), cx, cy + 2);
+  ctx.font = '9px Poppins';
+  ctx.fillStyle = document.documentElement.getAttribute('data-theme') !== 'light' ? '#78716C' : '#A8A29E';
+  ctx.fillText('Total', cx, cy + 18);
+}
+
+/* ============ ENTRY FORM ============ */
+function rEntry() {
+  const ms = FLATS.map(f => `<option value="${f}">${f} - ${FLR[f]}</option>`).join('');
+  const pm = PMETH.map(p => `<option value="${p}">${p}</option>`).join('');
+  const ps = PSTAT.map(p => `<option value="${p}">${p}</option>`).join('');
+  const mc = MN.map(m =>
+    `<button type="button" class="mc-c" data-m="${m}" onclick="this.classList.toggle('on')" aria-pressed="false">${m.substring(0, 3)}</button>`
+  ).join('');
+  return `<div class="pnl">
+    <div class="pnl-h">
+      <h3><i class="fas fa-file-invoice-dollar" aria-hidden="true"></i> New Rent Entry</h3>
+      <p>Fill in the details below to create a new rent receipt. Fields marked <span style="color:var(--rd)">*</span> are required.</p>
+    </div>
+
+    <div class="sec-label"><i class="fas fa-info-circle" aria-hidden="true"></i> Basic Info</div>
+    <div class="frow f3">
+      <div class="fg">
+        <label for="fFN">Flat No <span class="req">*</span></label>
+        <select class="ti" id="fFN" aria-required="true" onchange="document.getElementById('fFL').value=FLR[this.value]||'';checkDupLive()">
+          <option value="">Select Flat</option>${ms}
+        </select>
+        <div class="fg-err" id="fFN-err"></div>
+      </div>
+      <div class="fg"><label for="fFL">Floor</label><input class="ti" id="fFL" readonly placeholder="Auto-filled" aria-label="Floor (auto)"></div>
+      <div class="fg">
+        <label for="fDT">Date <span class="req">*</span></label>
+        <input type="date" class="ti" id="fDT" value="${tS()}" aria-required="true">
+        <div class="fg-err" id="fDT-err"></div>
+      </div>
+    </div>
+    <div class="frow f1">
+      <div class="fg">
+        <label for="fNM">Tenant Name <span class="req">*</span></label>
+        <input class="ti" id="fNM" placeholder="Full name" autocomplete="off" aria-required="true" oninput="this.value=this.value.replace(/[<>]/g,'');checkDupLive()">
+        <div class="fg-err" id="fNM-err"></div>
+      </div>
+      <div class="fg">
+        <label for="fPH">Phone</label>
+        <input class="ti" id="fPH" placeholder="01XXX-XXXXXX" inputmode="numeric" autocomplete="off" oninput="this.value=formatPhone(this.value)" aria-describedby="fPH-hint">
+        <div class="fg-err" id="fPH-err"></div>
+        <div id="fPH-hint" style="font-size:9px;color:var(--tx3);margin-top:2px">Format: 01XXX-XXXXXX (11 digits)</div>
+      </div>
+    </div>
+    <div class="frow fl">
+      <label>Rent Month <span class="req">*</span></label>
+      <div class="mc-grid" id="fMC" role="group" aria-label="Rent month selector">${mc}</div>
+      <div class="fg-err" id="fMC-err"></div>
+    </div>
+
+    <div class="sec-label"><i class="fas fa-receipt" aria-hidden="true"></i> Bill Details</div>
+    <div class="frow f3">
+      <div class="fg"><label for="fHR">House Rent</label><input type="number" class="ti" id="fHR" placeholder="0" min="0" step="any" oninput="calcT('f')" aria-label="House rent"></div>
+      <div class="fg"><label for="fGB">Gas Bill</label><input type="number" class="ti" id="fGB" placeholder="0" min="0" step="any" oninput="calcT('f')" aria-label="Gas bill"></div>
+      <div class="fg"><label for="fWB">Water Bill</label><input type="number" class="ti" id="fWB" placeholder="0" min="0" step="any" oninput="calcT('f')" aria-label="Water bill"></div>
+    </div>
+    <div class="frow f3">
+      <div class="fg"><label for="fEB">Electricity Bill</label><input type="number" class="ti" id="fEB" placeholder="0" min="0" step="any" oninput="calcT('f')" aria-label="Electricity bill"></div>
+      <div class="fg"><label for="fOT">Others</label><input type="number" class="ti" id="fOT" placeholder="0" min="0" step="any" oninput="calcT('f')" aria-label="Others"></div>
+      <div class="fg"><label for="fAdv">Advance (-)</label><input type="number" class="ti" id="fAdv" placeholder="0" min="0" step="any" oninput="calcT('f')" aria-label="Advance deduction"></div>
+    </div>
+    <div class="frow f3">
+      <div class="fg"><label for="fDisc">Discount (-)</label><input type="number" class="ti" id="fDisc" placeholder="0" min="0" step="any" oninput="calcT('f')" aria-label="Discount deduction"></div>
+      <div class="fg"><label for="fLate">Late Fee (+)</label><input type="number" class="ti" id="fLate" placeholder="0" min="0" step="any" oninput="calcT('f')" aria-label="Late fee addition"></div>
+      <div class="fg"><label for="fDue">Previous Due (+)</label><input type="number" class="ti" id="fDue" placeholder="0" min="0" step="any" oninput="calcT('f')" aria-label="Previous due addition"></div>
+    </div>
+    <div class="frow f1" style="justify-content:flex-end">
+      <div class="fg" style="max-width:220px">
+        <label for="fTA">Total Amount</label>
+        <input class="ti ti-tot" id="fTA" readonly value="Tk 0" aria-label="Total amount (auto-calculated)">
+      </div>
+    </div>
+
+    <div class="sec-label"><i class="fas fa-credit-card" aria-hidden="true"></i> Payment Info</div>
+    <div class="frow f3">
+      <div class="fg"><label for="fPM">Payment Method</label><select class="ti" id="fPM">${pm}</select></div>
+      <div class="fg"><label for="fPS">Payment Status</label><select class="ti" id="fPS">${ps}</select></div>
+      <div class="fg"><label for="fTI">Transaction ID</label><input class="ti" id="fTI" placeholder="Optional" autocomplete="off"></div>
+    </div>
+    <div class="frow fl"><label for="fNT">Notes</label><input class="ti" id="fNT" placeholder="Optional notes" autocomplete="off"></div>
+    <div class="frow fl">
+      <label>Attach Photo</label>
+      <div class="file-up">
+        <label for="fPH2"><i class="fas fa-camera" aria-hidden="true"></i> Choose File</label>
+        <input type="file" id="fPH2" accept="image/*" onchange="prevFile(this,'fPP')" aria-label="Attach receipt photo">
+        <img class="file-prev" id="fPP" alt="Receipt preview">
+        <span class="fn" id="fFN2"></span>
+      </div>
+    </div>
+    <div class="brow">
+      <button class="btn-p" onclick="doSave()"><i class="fas fa-save" aria-hidden="true"></i> Save Record</button>
+      <button class="btn-s" onclick="resetForm()"><i class="fas fa-redo" aria-hidden="true"></i> Reset</button>
+    </div>
+  </div>`;
+}
+
+function resetForm() {
+  const ids = ['fFN', 'fFL', 'fNM', 'fPH', 'fHR', 'fGB', 'fWB', 'fEB', 'fOT', 'fAdv', 'fDisc', 'fLate', 'fDue', 'fTI', 'fNT'];
+  ids.forEach(id => { const e = $(id); if (e) e.value = ''; });
+  $('fDT').value = tS();
+  $('fPM').value = 'Cash';
+  $('fPS').value = 'Paid';
+  $('fTA').value = 'Tk 0';
+  document.querySelectorAll('#fMC .mc-c').forEach(c => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+  const pp = $('fPP'); if (pp) { pp.src = ''; pp.style.display = 'none'; }
+  const fn2 = $('fFN2'); if (fn2) fn2.textContent = '';
+  const fi = $('fPH2'); if (fi) fi.value = '';
+  // Clear errors
+  document.querySelectorAll('.fg-err').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.ti.err').forEach(e => e.classList.remove('err'));
+  toast('inf', 'Form reset');
+}
+
+function getFormData() {
+  const ms = Array.from(document.querySelectorAll('#fMC .mc-c.on')).map(c => c.dataset.m);
+  let photo = '';
+  const pp = $('fPP');
+  if (pp && pp.src && pp.src.indexOf('data:') === 0) photo = pp.src;
+  const total = calcT('f');
+  return {
+    id: genId(),
+    receiptNo: genRN(),
+    date: $('fDT').value,
+    flatNo: $('fFN').value,
+    floorNo: $('fFL').value,
+    ownerName: $('fNM').value.trim(),
+    phone: $('fPH').value.trim(),
+    rentMonth: ms.join(', '),
+    houseRent: gN('fHR'),
+    gasBill: gN('fGB'),
+    waterBill: gN('fWB'),
+    electricityBill: gN('fEB'),
+    others: gN('fOT'),
+    advance: gN('fAdv'),
+    discount: gN('fDisc'),
+    lateFee: gN('fLate'),
+    due: gN('fDue'),
+    totalAmount: total,
+    payMethod: $('fPM').value,
+    payStatus: $('fPS').value,
+    transId: $('fTI').value.trim(),
+    notes: $('fNT').value.trim(),
+    photo: photo,
+    createdAt: Date.now()
+  };
+}
+
+/** Smarter duplicate detection: same flat + overlapping month + same date + same name (case-insensitive) */
+function checkDup(r) {
+  const newMonths = (r.rentMonth || '').split(', ').map(s => s.trim()).filter(Boolean);
+  return db.find(d => {
+    if (d.flatNo !== r.flatNo) return false;
+    if (d.date !== r.date) return false;
+    if ((d.ownerName || '').toLowerCase() !== (r.ownerName || '').toLowerCase()) return false;
+    // Overlap months
+    const dMonths = (d.rentMonth || '').split(', ').map(s => s.trim()).filter(Boolean);
+    return dMonths.some(m => newMonths.includes(m));
+  });
+}
+
+/** Live duplicate warning while filling the form */
+function checkDupLive() {
+  const flatNo = $('fFN')?.value;
+  const name = $('fNM')?.value.trim();
+  if (!flatNo || !name) return;
+  const months = Array.from(document.querySelectorAll('#fMC .mc-c.on')).map(c => c.dataset.m);
+  if (!months.length) return;
+  const existing = db.find(d => d.flatNo === flatNo && (d.ownerName || '').toLowerCase() === name.toLowerCase()
+    && months.some(m => (d.rentMonth || '').includes(m)));
+  const err = $('fNM-err');
+  if (existing && err) {
+    err.textContent = '⚠ Similar record exists: ' + existing.receiptNo + ' (' + fD(existing.date) + ')';
+    err.classList.add('show');
+  } else if (err) {
+    err.classList.remove('show');
+  }
+}
+
+function validateForm(r) {
+  const errs = [];
+  if (!r.flatNo) { errs.push(['fFN', 'Select a flat']); }
+  if (!r.ownerName) { errs.push(['fNM', 'Enter tenant name']); }
+  else if (r.ownerName.length < 2) { errs.push(['fNM', 'Name too short']); }
+  if (!r.rentMonth) { errs.push(['fMC', 'Select at least one month']); }
+  if (!r.date) { errs.push(['fDT', 'Select date']); }
+  if (r.phone && !validatePhone(r.phone)) { errs.push(['fPH', 'Invalid phone (need 01XXXXXXXXX)']); }
+  // Clear all
+  document.querySelectorAll('.fg-err').forEach(e => { e.classList.remove('show'); e.textContent = ''; });
+  document.querySelectorAll('.ti').forEach(e => e.classList.remove('err'));
+  // Show
+  errs.forEach(([id, msg]) => {
+    const errEl = $(id + '-err');
+    if (errEl) { errEl.textContent = msg; errEl.classList.add('show'); }
+    const inp = $(id);
+    if (inp) inp.classList.add('err');
+  });
+  return errs.length === 0;
+}
+
+async function doSave() {
+  const r = getFormData();
+  if (!validateForm(r)) { toast('er', 'Please fix the errors'); return; }
+
+  const dup = checkDup(r);
+  if (dup) {
+    dupId = dup.id;
+    $('aDupMs').innerHTML = 'A record for <strong>' + esc(r.flatNo) + '</strong> in <strong>' + esc(r.rentMonth) + '</strong> already exists (<strong>' + esc(dup.receiptNo) + '</strong>, ' + fD(dup.date) + ').';
+    openA('aDup');
+    return;
+  }
+  await saveRec(r);
+  db.push(r);
+  await addAudit('create', 'Receipt ' + r.receiptNo + ' for ' + r.ownerName + ' (' + r.flatNo + ') Tk ' + fmtN(r.totalAmount));
+  await doAutoBackup();
+  $('aSucMs').textContent = 'Receipt ' + r.receiptNo + ' saved successfully.';
+  openA('aSuc');
+  setTimeout(() => clA('aSuc'), 1500);
+  resetForm();
+  toast('ok', 'Record saved!');
+}
+
+async function forceSave() {
+  const r = getFormData();
+  if (!validateForm(r)) { toast('er', 'Please fix the errors'); return; }
+  r.id = genId();
+  r.receiptNo = genRN();
+  await saveRec(r);
+  db.push(r);
+  await addAudit('create', 'Force-saved duplicate receipt ' + r.receiptNo + ' for ' + r.ownerName);
+  await doAutoBackup();
+  clA('aDup');
+  $('aSucMs').textContent = 'Receipt ' + r.receiptNo + ' saved successfully.';
+  openA('aSuc');
+  setTimeout(() => clA('aSuc'), 1500);
+  resetForm();
+  toast('ok', 'Record saved!');
+}
+
+/* ============ RECORDS (filters / sort / pagination / search) ============ */
+function getFiltered() {
+  let arr = [...db];
+  if (filters.flat !== 'All')   arr = arr.filter(r => r.flatNo === filters.flat);
+  if (filters.month !== 'All')  arr = arr.filter(r => r.rentMonth && r.rentMonth.includes(filters.month));
+  if (filters.year !== 'All')   arr = arr.filter(r => String(r.date || '').startsWith(filters.year));
+  if (filters.status !== 'All') arr = arr.filter(r => r.payStatus === filters.status);
+  if (filters.q) {
+    const q = filters.q.toLowerCase();
+    arr = arr.filter(r =>
+      (r.ownerName || '').toLowerCase().includes(q) ||
+      (r.flatNo || '').toLowerCase().includes(q) ||
+      (r.receiptNo || '').toLowerCase().includes(q) ||
+      (r.phone || '').includes(q) ||
+      (r.transId || '').toLowerCase().includes(q) ||
+      (r.rentMonth || '').toLowerCase().includes(q)
+    );
+  }
+  arr.sort((a, b) => {
+    if (sortBy === 'date')   return sortDir * String(a.date || '').localeCompare(String(b.date || ''));
+    if (sortBy === 'amount') return sortDir * ((a.totalAmount || 0) - (b.totalAmount || 0));
+    if (sortBy === 'name')   return sortDir * String(a.ownerName || '').localeCompare(String(b.ownerName || ''));
+    if (sortBy === 'flat')   return sortDir * String(a.flatNo || '').localeCompare(String(b.flatNo || ''));
+    return sortDir * ((b.createdAt || 0) - (a.createdAt || 0));
+  });
+  return arr;
+}
+
+// Debounced search handler
+const debouncedSearch = debounce((val) => {
+  filters.q = val;
+  recPage = 1;
+  renderPage();
+}, SEARCH_DEBOUNCE_MS);
+
+function rRecords() {
+  const yrs = new Set();
+  db.forEach(r => { if (r.date) yrs.add(r.date.substring(0, 4)); });
+  const yArr = ['All', ...[...yrs].sort().reverse()];
+  const yo = yArr.map(y => `<option value="${y}" ${filters.year === y ? 'selected' : ''}>${y}</option>`).join('');
+  const fo = ['All', ...FLATS].map(f => `<option value="${f}" ${filters.flat === f ? 'selected' : ''}>${f === 'All' ? 'All Flats' : f + ' - ' + FLR[f]}</option>`).join('');
+  const mo = ['All', ...MN].map(m => `<option value="${m}" ${filters.month === m ? 'selected' : ''}>${m === 'All' ? 'All Months' : m}</option>`).join('');
+  const so = ['All', ...PSTAT].map(s => `<option value="${s}" ${filters.status === s ? 'selected' : ''}>${s}</option>`).join('');
+
+  const filtered = getFiltered();
+  const total = filtered.length;
+  const pages = Math.ceil(total / PP) || 1;
+  if (recPage > pages) recPage = pages;
+  const start = (recPage - 1) * PP;
+  const pageData = filtered.slice(start, start + PP);
+  const selAll = pageData.length > 0 && pageData.every(r => selSet.has(r.id));
+
+  let rows = '';
+  if (!pageData.length) {
+    rows = `<tr><td colspan="9" class="nd" style="padding:36px"><i class="fas fa-search" aria-hidden="true"></i><h3>No Records Found</h3><p>Try adjusting your filters or search query</p></td></tr>`;
+  } else {
+    pageData.forEach(r => {
+      const sc = r.payStatus === 'Paid' ? 'bdg-g' : r.payStatus === 'Partial' ? 'bdg-y' : r.payStatus === 'Due' ? 'bdg-b' : 'bdg-r';
+      rows += `<tr class="${selSet.has(r.id) ? 'sel' : ''}">
+        <td data-l="" style="width:30px;text-align:center"><input type="checkbox" class="chk" ${selSet.has(r.id) ? 'checked' : ''} onchange="togSel('${r.id}')" aria-label="Select ${esc(r.receiptNo)}"></td>
+        <td data-l="Receipt" style="font-weight:700;color:var(--gd)">${hT(r.receiptNo, filters.q)}</td>
+        <td data-l="Date" class="dt">${r.date ? fD(r.date) : ''}</td>
+        <td data-l="Tenant" class="nm">${hT(r.ownerName, filters.q)}</td>
+        <td data-l="Flat">${esc(r.flatNo)}</td>
+        <td data-l="Month" style="font-size:11px">${esc(r.rentMonth)}</td>
+        <td data-l="Amount" class="am">Tk ${fmtN(r.totalAmount)}</td>
+        <td data-l="Status"><span class="bdg ${sc}">${esc(r.payStatus)}</span></td>
+        <td data-l="Actions" class="acts">
+          <button class="abtn2 v" title="View" onclick="viewRec('${r.id}')" aria-label="View ${esc(r.receiptNo)}"><i class="fas fa-eye" aria-hidden="true"></i></button>
+          <button class="abtn2 h" title="Tenant History" onclick="showTenantHistory('${r.id}')" aria-label="Tenant history for ${esc(r.ownerName)}"><i class="fas fa-history" aria-hidden="true"></i></button>
+          <button class="abtn2 e" title="Edit" onclick="editRec('${r.id}')" aria-label="Edit ${esc(r.receiptNo)}"><i class="fas fa-pen" aria-hidden="true"></i></button>
+          <button class="abtn2 p" title="Print" onclick="openPO('${r.id}')" aria-label="Print ${esc(r.receiptNo)}"><i class="fas fa-print" aria-hidden="true"></i></button>
+          <button class="abtn2 d" title="Delete" onclick="delRecConfirm('${r.id}')" aria-label="Delete ${esc(r.receiptNo)}"><i class="fas fa-trash" aria-hidden="true"></i></button>
+        </td>
+      </tr>`;
+    });
+  }
+
+  // Pagination
+  let pgHtml = '';
+  if (pages > 1) {
+    let btns = '';
+    for (let i = 1; i <= pages; i++) {
+      if (pages > 7 && i > 2 && i < pages - 1 && Math.abs(i - recPage) > 1) {
+        if (i === 3 || i === pages - 2) btns += '<span style="color:var(--tx3);font-size:11px;padding:0 4px">…</span>';
+        continue;
+      }
+      btns += `<button class="pg-btn${i === recPage ? ' act' : ''}" onclick="goPage(${i})" aria-label="Page ${i}" ${i === recPage ? 'aria-current="page"' : ''}>${i}</button>`;
+    }
+    pgHtml = `<div class="pg-bar">
+      <button class="pg-btn" onclick="goPage(${recPage - 1})" ${recPage <= 1 ? 'disabled' : ''} aria-label="Previous page"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+      ${btns}
+      <button class="pg-btn" onclick="goPage(${recPage + 1})" ${recPage >= pages ? 'disabled' : ''} aria-label="Next page"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+      <span class="pg-info">Page ${recPage}/${pages} (${total} records)</span>
+    </div>`;
+  }
+
+  const selCt = selSet.size;
+  // Sort indicator helper
+  const sortIco = (col) => sortBy === col ? (sortDir === 1 ? '<i class="fas fa-sort-up"></i>' : '<i class="fas fa-sort-down"></i>') : '<i class="fas fa-sort"></i>';
+  const sortCls = (col) => sortBy === col ? ' sorted' : '';
+
+  return `<div class="pnl" style="padding:16px">
+    <div class="flt-row">
+      <select onchange="filters.flat=this.value;recPage=1;renderPage()" aria-label="Filter by flat">${fo}</select>
+      <select onchange="filters.month=this.value;recPage=1;renderPage()" aria-label="Filter by month">${mo}</select>
+      <select onchange="filters.year=this.value;recPage=1;renderPage()" aria-label="Filter by year">${yo}</select>
+      <select onchange="filters.status=this.value;recPage=1;renderPage()" aria-label="Filter by status">${so}</select>
+      <div class="sr-wr">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input placeholder="Search receipt, tenant, flat, phone, trans ID..." value="${esc(filters.q)}" oninput="debouncedSearch(this.value);this.nextElementSibling.classList.toggle('show',!!this.value)" aria-label="Search records">
+        <button class="sr-cl${filters.q ? ' show' : ''}" onclick="filters.q='';recPage=1;renderPage()" aria-label="Clear search"><i class="fas fa-times" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="fi-bar${total !== db.length ? ' show' : ''}"><i class="fas fa-filter" aria-hidden="true"></i> Showing <strong>${total}</strong> of ${db.length} records</div>
+    <div class="bulk-bar${selCt ? ' show' : ''}">
+      <span class="sel-ct">${selCt} selected</span>
+      <button class="btn-d btn-sm" onclick="bulkDel()"><i class="fas fa-trash" aria-hidden="true"></i> Delete Selected</button>
+      <button class="btn-s btn-sm" onclick="selSet.clear();renderPage()"><i class="fas fa-times" aria-hidden="true"></i> Clear Selection</button>
+    </div>
+  </div>
+  <div class="tw"><div class="tw-s"><table>
+    <thead><tr>
+      <th style="width:30px"><input type="checkbox" class="chk" ${selAll ? 'checked' : ''} onchange="togSelAll(this.checked)" aria-label="Select all on page"></th>
+      <th class="${sortCls('date')}" style="cursor:pointer" onclick="togSort('date')" aria-sort="${sortBy === 'date' ? (sortDir === 1 ? 'ascending' : 'descending') : 'none'}">Receipt ${sortIco('date')}</th>
+      <th class="${sortCls('date')}" style="cursor:pointer" onclick="togSort('date')">Date ${sortIco('date')}</th>
+      <th class="${sortCls('name')}" style="cursor:pointer" onclick="togSort('name')" aria-sort="${sortBy === 'name' ? (sortDir === 1 ? 'ascending' : 'descending') : 'none'}">Tenant ${sortIco('name')}</th>
+      <th class="${sortCls('flat')}" style="cursor:pointer" onclick="togSort('flat')">Flat ${sortIco('flat')}</th>
+      <th>Month</th>
+      <th class="${sortCls('amount')}" style="cursor:pointer;text-align:right" onclick="togSort('amount')" aria-sort="${sortBy === 'amount' ? (sortDir === 1 ? 'ascending' : 'descending') : 'none'}">Amount ${sortIco('amount')}</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div></div>${pgHtml}
+  `;
+}
+
+function goPage(p) {
+  const filtered = getFiltered();
+  const pages = Math.ceil(filtered.length / PP) || 1;
+  if (p < 1 || p > pages) return;
+  recPage = p;
+  renderPage();
+}
+function togSort(by) {
+  if (sortBy === by) sortDir *= -1;
+  else { sortBy = by; sortDir = -1; }
+  recPage = 1;
+  renderPage();
+}
+function togSel(id) {
+  if (selSet.has(id)) selSet.delete(id);
+  else selSet.add(id);
+  renderPage();
+}
+function togSelAll(v) {
+  const filtered = getFiltered();
+  const start = (recPage - 1) * PP;
+  const pageData = filtered.slice(start, start + PP);
+  if (v) pageData.forEach(r => selSet.add(r.id));
+  else pageData.forEach(r => selSet.delete(r.id));
+  renderPage();
+}
+
+/* ============ VIEW ============ */
+function viewRec(id) {
+  const r = db.find(d => d.id === id);
+  if (!r) { toast('er', 'Record not found'); return; }
+  curId = id;
+  const sb = r.payStatus === 'Paid' ? 'bdg-g' : r.payStatus === 'Partial' ? 'bdg-y' : r.payStatus === 'Due' ? 'bdg-b' : 'bdg-r';
+  let html = `<div class="vg">
+    <div class="vi"><div class="vl">Receipt No</div><div class="vv" style="color:var(--gd)">${esc(r.receiptNo)}</div></div>
+    <div class="vi"><div class="vl">Date</div><div class="vv">${fD(r.date)}</div></div>
+    <div class="vi"><div class="vl">Flat</div><div class="vv">${esc(r.flatNo)} - ${esc(r.floorNo)}</div></div>
+    <div class="vi"><div class="vl">Tenant</div><div class="vv">${esc(r.ownerName)}</div></div>
+    <div class="vi"><div class="vl">Phone</div><div class="vv">${esc(r.phone) || '-'}</div></div>
+    <div class="vi"><div class="vl">Month</div><div class="vv">${esc(r.rentMonth)}</div></div>
+    <div class="vi"><div class="vl">Payment</div><div class="vv">${esc(r.payMethod)}</div></div>
+    <div class="vi"><div class="vl">Status</div><div class="vv"><span class="bdg ${sb}">${esc(r.payStatus)}</span></div></div>
+  </div>
+  <table class="ft"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
+    <tr><td><i class="fas fa-home" aria-hidden="true"></i>House Rent</td><td style="text-align:right;font-weight:700">Tk ${fmtN(r.houseRent)}</td></tr>
+    <tr><td><i class="fas fa-fire" aria-hidden="true"></i>Gas Bill</td><td style="text-align:right;font-weight:700">Tk ${fmtN(r.gasBill)}</td></tr>
+    <tr><td><i class="fas fa-droplet" aria-hidden="true"></i>Water Bill</td><td style="text-align:right;font-weight:700">Tk ${fmtN(r.waterBill)}</td></tr>
+    <tr><td><i class="fas fa-bolt" aria-hidden="true"></i>Electricity</td><td style="text-align:right;font-weight:700">Tk ${fmtN(r.electricityBill)}</td></tr>
+    <tr><td><i class="fas fa-ellipsis" aria-hidden="true"></i>Others</td><td style="text-align:right;font-weight:700">Tk ${fmtN(r.others)}</td></tr>
+    <tr class="tsep"><td colspan="2">Adjustments</td></tr>
+    <tr><td><i class="fas fa-arrow-down" aria-hidden="true"></i>Advance</td><td style="text-align:right;color:var(--gn);font-weight:700">- Tk ${fmtN(r.advance)}</td></tr>
+    <tr><td><i class="fas fa-percent" aria-hidden="true"></i>Discount</td><td style="text-align:right;color:var(--gn);font-weight:700">- Tk ${fmtN(r.discount)}</td></tr>
+    <tr><td><i class="fas fa-clock" aria-hidden="true"></i>Late Fee</td><td style="text-align:right;color:var(--rd);font-weight:700">+ Tk ${fmtN(r.lateFee)}</td></tr>
+    <tr><td><i class="fas fa-exclamation-triangle" aria-hidden="true"></i>Previous Due</td><td style="text-align:right;color:var(--or);font-weight:700">+ Tk ${fmtN(r.due)}</td></tr>
+    <tr class="ttot"><td>GRAND TOTAL</td><td style="text-align:right;font-size:1.1rem">Tk ${fmtN(r.totalAmount)}</td></tr>
+  </tbody></table>
+  <div style="margin-top:10px;padding:10px 14px;background:var(--ib);border-radius:9px;border:1px solid var(--br)">
+    <div style="font-size:9px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">Amount in Words</div>
+    <div style="font-size:.84rem;font-weight:700;color:var(--gd)">${nW(r.totalAmount)}</div>
+  </div>`;
+  if (r.transId) html += `<div style="margin-top:8px;font-size:11.5px;color:var(--tx2)"><strong>Transaction ID:</strong> ${esc(r.transId)}</div>`;
+  if (r.notes)   html += `<div style="margin-top:5px;font-size:11.5px;color:var(--tx2)"><strong>Notes:</strong> ${esc(r.notes)}</div>`;
+  if (r.photo)   html += `<div style="margin-top:10px"><img src="${r.photo}" alt="Receipt attachment" style="max-width:100%;max-height:160px;border-radius:9px;border:1px solid var(--br)"></div>`;
+  $('vwCt').innerHTML = html;
+  openM('mVw');
+}
+
+/* ============ EDIT ============ */
+function editRec(id) {
+  const r = db.find(d => d.id === id);
+  if (!r) { toast('er', 'Record not found'); return; }
+  curId = id;
+  const ms = FLATS.map(f => `<option value="${f}"${r.flatNo === f ? ' selected' : ''}>${f} - ${FLR[f]}</option>`).join('');
+  const pm = PMETH.map(p => `<option value="${p}"${r.payMethod === p ? ' selected' : ''}>${p}</option>`).join('');
+  const ps = PSTAT.map(p => `<option value="${p}"${r.payStatus === p ? ' selected' : ''}>${p}</option>`).join('');
+  const mc = MN.map(m => `<button type="button" class="mc-c${r.rentMonth && r.rentMonth.includes(m) ? ' on' : ''}" data-m="${m}" onclick="this.classList.toggle('on')" aria-pressed="${r.rentMonth && r.rentMonth.includes(m) ? 'true' : 'false'}">${m.substring(0, 3)}</button>`).join('');
+
+  $('edCt').innerHTML = `<div class="frow f3">
+    <div class="fg"><label for="eFN">Flat No</label><select class="ti" id="eFN" onchange="document.getElementById('eFL').value=FLR[this.value]||''">${ms}</select></div>
+    <div class="fg"><label for="eFL">Floor</label><input class="ti" id="eFL" value="${esc(r.floorNo)}" readonly></div>
+    <div class="fg"><label for="eDT">Date</label><input type="date" class="ti" id="eDT" value="${r.date || ''}"></div>
+  </div>
+  <div class="frow f1">
+    <div class="fg"><label for="eNM">Tenant Name</label><input class="ti" id="eNM" value="${esc(r.ownerName)}"></div>
+    <div class="fg"><label for="ePH">Phone</label><input class="ti" id="ePH" value="${esc(r.phone)}" oninput="this.value=formatPhone(this.value)"></div>
+  </div>
+  <div class="frow fl"><label>Rent Month</label><div class="mc-grid" id="eMC" role="group" aria-label="Rent month selector">${mc}</div></div>
+  <div class="frow f3">
+    <div class="fg"><label for="eHR">House Rent</label><input type="number" class="ti" id="eHR" value="${r.houseRent || 0}" min="0" step="any" oninput="calcT('e')"></div>
+    <div class="fg"><label for="eGB">Gas Bill</label><input type="number" class="ti" id="eGB" value="${r.gasBill || 0}" min="0" step="any" oninput="calcT('e')"></div>
+    <div class="fg"><label for="eWB">Water Bill</label><input type="number" class="ti" id="eWB" value="${r.waterBill || 0}" min="0" step="any" oninput="calcT('e')"></div>
+  </div>
+  <div class="frow f3">
+    <div class="fg"><label for="eEB">Electricity</label><input type="number" class="ti" id="eEB" value="${r.electricityBill || 0}" min="0" step="any" oninput="calcT('e')"></div>
+    <div class="fg"><label for="eOT">Others</label><input type="number" class="ti" id="eOT" value="${r.others || 0}" min="0" step="any" oninput="calcT('e')"></div>
+    <div class="fg"><label for="eAdv">Advance (-)</label><input type="number" class="ti" id="eAdv" value="${r.advance || 0}" min="0" step="any" oninput="calcT('e')"></div>
+  </div>
+  <div class="frow f3">
+    <div class="fg"><label for="eDisc">Discount (-)</label><input type="number" class="ti" id="eDisc" value="${r.discount || 0}" min="0" step="any" oninput="calcT('e')"></div>
+    <div class="fg"><label for="eLate">Late Fee</label><input type="number" class="ti" id="eLate" value="${r.lateFee || 0}" min="0" step="any" oninput="calcT('e')"></div>
+    <div class="fg"><label for="eDue">Prev Due</label><input type="number" class="ti" id="eDue" value="${r.due || 0}" min="0" step="any" oninput="calcT('e')"></div>
+  </div>
+  <div class="frow f1" style="justify-content:flex-end"><div class="fg" style="max-width:220px"><label for="eTA">Total</label><input class="ti ti-tot" id="eTA" readonly value="Tk ${fmtN(r.totalAmount)}"></div></div>
+  <div class="frow f3">
+    <div class="fg"><label for="ePM">Pay Method</label><select class="ti" id="ePM">${pm}</select></div>
+    <div class="fg"><label for="ePS">Status</label><select class="ti" id="ePS">${ps}</select></div>
+    <div class="fg"><label for="eTI">Transaction ID</label><input class="ti" id="eTI" value="${esc(r.transId)}"></div>
+  </div>
+  <div class="frow fl"><label for="eNT">Notes</label><input class="ti" id="eNT" value="${esc(r.notes)}"></div>
+  <div class="frow fl">
+    <label>Attach Photo</label>
+    <div class="file-up">
+      <label for="ePH2"><i class="fas fa-camera" aria-hidden="true"></i> Change Photo</label>
+      <input type="file" id="ePH2" accept="image/*" onchange="prevFile(this,'ePP')">
+      <img class="file-prev" id="ePP" ${r.photo ? `src="${r.photo}" style="display:block"` : ''} alt="Receipt photo">
+      <span class="fn">${r.photo ? 'existing photo' : ''}</span>
+    </div>
+  </div>`;
+  openM('mEd');
+}
+
+async function svEdit() {
+  const r = db.find(d => d.id === curId);
+  if (!r) return;
+  const nm = $('eNM').value.trim();
+  if (!nm) { toast('er', 'Name required!'); return; }
+  if ($('ePH').value && !validatePhone($('ePH').value)) { toast('er', 'Invalid phone format'); return; }
+
+  r.flatNo = $('eFN').value;
+  r.floorNo = $('eFL').value;
+  r.date = $('eDT').value;
+  r.ownerName = nm;
+  r.phone = $('ePH').value.trim();
+  r.rentMonth = Array.from(document.querySelectorAll('#eMC .mc-c.on')).map(c => c.dataset.m).join(', ');
+  r.houseRent = gN('eHR'); r.gasBill = gN('eGB'); r.waterBill = gN('eWB');
+  r.electricityBill = gN('eEB'); r.others = gN('eOT');
+  r.advance = gN('eAdv'); r.discount = gN('eDisc'); r.lateFee = gN('eLate'); r.due = gN('eDue');
+  r.totalAmount = calcT('e');
+  r.payMethod = $('ePM').value;
+  r.payStatus = $('ePS').value;
+  r.transId = $('eTI').value.trim();
+  r.notes = $('eNT').value.trim();
+  r.updatedAt = Date.now();
+  // Photo
+  const pp = $('ePP');
+  if (pp && pp.src && pp.src.indexOf('data:') === 0) r.photo = pp.src;
+
+  await saveRec(r);
+  await addAudit('update', 'Updated receipt ' + r.receiptNo + ' for ' + r.ownerName);
+  await doAutoBackup();
+  clM('mEd');
+  toast('ok', 'Record updated!');
+  renderPage();
+}
+
+/* ============ DELETE (single + bulk) — FIXED: no duplicate functions ============ */
+function delRecConfirm(id) {
+  delTarget = id;
+  $('aDelMs').textContent = 'This record will be moved to the recycle bin. You can restore it later.';
+  openA('aDel');
+}
+function bulkDel() {
+  if (!selSet.size) { toast('wa', 'Select records first'); return; }
+  delTarget = 'bulk';
+  $('aDelMs').textContent = selSet.size + ' record' + (selSet.size === 1 ? '' : 's') + ' will be moved to the recycle bin.';
+  openA('aDel');
+}
+async function cfmDel() {
+  if (!delTarget) return;
+
+  if (delTarget === 'bulk') {
+    const count = selSet.size;
+    const ids = Array.from(selSet);
+    for (const id of ids) {
+      const idx = db.findIndex(r => r.id === id);
+      if (idx > -1) {
+        const r = db.splice(idx, 1)[0];
+        r.deletedAt = Date.now();
+        await delRec(r.id);
+        await saveBin(r);
+        bin.push(r);
+      }
+    }
+    selSet.clear();
+    await addAudit('delete', 'Bulk-deleted ' + count + ' records to bin');
+    clA('aDel');
+    delTarget = null;
+    toast('ok', count + ' record' + (count === 1 ? '' : 's') + ' moved to bin');
+    renderPage();
+    updateBinBadge();
+    return;
+  }
+
+  // Single delete
+  const idx = db.findIndex(r => r.id === delTarget);
+  if (idx > -1) {
+    const r = db.splice(idx, 1)[0];
+    r.deletedAt = Date.now();
+    await delRec(r.id);
+    await saveBin(r);
+    bin.push(r);
+    await addAudit('delete', 'Moved receipt ' + r.receiptNo + ' to bin');
+  }
+  selSet.clear();
+  clA('aDel');
+  delTarget = null;
+  toast('ok', 'Moved to bin');
+  renderPage();
+  updateBinBadge();
+}
+
+/* ============ BIN ============ */
+function openBin() {
+  $('binCt2').textContent = '(' + bin.length + ' item' + (bin.length === 1 ? '' : 's') + ')';
+  if (!bin.length) {
+    $('binCt').innerHTML = '<div class="nd"><i class="fas fa-recycle" aria-hidden="true"></i><h3>Bin is Empty</h3><p>Deleted records will appear here</p></div>';
+    openM('mBin');
+    return;
+  }
+  let h = '<div class="tw" style="margin:0"><div class="tw-s"><table><thead><tr><th>Receipt</th><th>Tenant</th><th>Flat</th><th>Amount</th><th>Deleted</th><th>Actions</th></tr></thead><tbody>';
+  bin.forEach(r => {
+    h += `<tr>
+      <td data-l="Receipt" style="color:var(--gd);font-weight:700">${esc(r.receiptNo)}</td>
+      <td data-l="Tenant">${esc(r.ownerName)}</td>
+      <td data-l="Flat">${esc(r.flatNo)}</td>
+      <td data-l="Amount" class="am">Tk ${fmtN(r.totalAmount)}</td>
+      <td data-l="Deleted" style="color:var(--tx3);font-size:10.5px">${new Date(r.deletedAt).toLocaleDateString()}</td>
+      <td data-l="Actions" class="acts">
+        <button class="abtn2 p" title="Restore" onclick="restBin('${r.id}')" aria-label="Restore ${esc(r.receiptNo)}"><i class="fas fa-undo" aria-hidden="true"></i></button>
+        <button class="abtn2 d" title="Delete Forever" onclick="delBinConfirm('${r.id}')" aria-label="Permanently delete ${esc(r.receiptNo)}"><i class="fas fa-trash" aria-hidden="true"></i></button>
+      </td>
+    </tr>`;
+  });
+  h += '</tbody></table></div></div>';
+  h += '<div style="margin-top:14px;text-align:center"><button class="btn-d btn-sm" onclick="emptyBin()"><i class="fas fa-trash" aria-hidden="true"></i> Empty Bin</button></div>';
+  $('binCt').innerHTML = h;
+  openM('mBin');
+}
+
+function delBinConfirm(id) { binDelId = id; openA('aBDel'); }
+async function cfmBDel() {
+  if (!binDelId) return;
+  const idx = bin.findIndex(r => r.id === binDelId);
+  if (idx > -1) {
+    const r = bin[idx];
+    await delBinR(binDelId);
+    bin.splice(idx, 1);
+    await addAudit('delete', 'Permanently deleted receipt ' + r.receiptNo + ' from bin');
+  }
+  clA('aBDel');
+  binDelId = null;
+  toast('ok', 'Permanently deleted');
+  openBin();
+  updateBinBadge();
+}
+
+async function restBin(id) {
+  const idx = bin.findIndex(r => r.id === id);
+  if (idx < 0) return;
+  const r = bin.splice(idx, 1)[0];
+  delete r.deletedAt;
+  await delBinR(id);
+  await saveRec(r);
+  db.push(r);
+  await addAudit('restore', 'Restored receipt ' + r.receiptNo + ' from bin');
+  toast('ok', 'Record restored!');
+  openBin();
+  renderPage();
+  updateBinBadge();
+}
+
+async function emptyBin() {
+  if (!bin.length) { toast('wa', 'Bin is already empty'); return; }
+  const count = bin.length;
+  for (const r of bin) await delBinR(r.id);
+  bin = [];
+  await addAudit('delete', 'Emptied recycle bin (' + count + ' items)');
+  toast('ok', 'Bin emptied');
+  openBin();
+  updateBinBadge();
+}
+
+/* ============ TENANT HISTORY ============ */
+function showTenantHistory(id) {
+  const r = db.find(d => d.id === id);
+  if (!r) { toast('er', 'Record not found'); return; }
+  const name = r.ownerName;
+  const phone = r.phone;
+  // Find all records matching same name (case-insensitive) OR same phone (if phone exists)
+  const records = db.filter(d => {
+    if (phone && d.phone === phone) return true;
+    return (d.ownerName || '').toLowerCase() === name.toLowerCase();
+  }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+  if (!records.length) {
+    $('thCt').innerHTML = '<div class="nd"><i class="fas fa-history" aria-hidden="true"></i><h3>No History</h3><p>No records found for this tenant</p></div>';
+    openM('mTH');
+    return;
+  }
+
+  const totalPaid = records.reduce((s, r) => s + (r.totalAmount || 0), 0);
+  const paidCount = records.filter(r => r.payStatus === 'Paid').length;
+  const dueCount = records.filter(r => r.payStatus === 'Due' || r.payStatus === 'Overdue').length;
+  const partialCount = records.filter(r => r.payStatus === 'Partial').length;
+  const flats = [...new Set(records.map(r => r.flatNo))];
+
+  const summary = `<div class="th-summary">
+    <div class="th-stat"><div class="th-l">Records</div><div class="th-v">${records.length}</div></div>
+    <div class="th-stat"><div class="th-l">Total Paid</div><div class="th-v">Tk ${fmtN(totalPaid)}</div></div>
+    <div class="th-stat"><div class="th-l">Paid / Due</div><div class="th-v">${paidCount} / ${dueCount + partialCount}</div></div>
+    <div class="th-stat"><div class="th-l">Flats Used</div><div class="th-v">${flats.length}</div></div>
+  </div>`;
+
+  const timeline = records.map(r => {
+    const sc = r.payStatus === 'Paid' ? 'bdg-g' : r.payStatus === 'Partial' ? 'bdg-y' : r.payStatus === 'Due' ? 'bdg-b' : 'bdg-r';
+    return `<div class="th-tl-item">
+      <div class="ti-dt">${fD(r.date)}</div>
+      <div class="ti-rn">${esc(r.receiptNo)} <span class="bdg ${sc}" style="margin-left:6px">${esc(r.payStatus)}</span><br><span style="font-size:10px;color:var(--tx3)">${esc(r.flatNo)} · ${esc(r.rentMonth)}</span></div>
+      <div class="ti-am">Tk ${fmtN(r.totalAmount)}</div>
+    </div>`;
+  }).join('');
+
+  $('thCt').innerHTML = `
+    <div style="margin-bottom:14px;padding:12px 14px;background:var(--ib);border-radius:10px;border:1px solid var(--br)">
+      <div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px">Tenant</div>
+      <div style="font-size:15px;font-weight:800;color:var(--gd)">${esc(name)}</div>
+      ${phone ? `<div style="font-size:11px;color:var(--tx2);margin-top:2px"><i class="fas fa-phone" aria-hidden="true"></i> ${esc(phone)}</div>` : ''}
+      <div style="font-size:11px;color:var(--tx2);margin-top:2px"><i class="fas fa-home" aria-hidden="true"></i> ${flats.map(f => esc(f)).join(', ')}</div>
+    </div>
+    ${summary}
+    <div style="font-size:12px;font-weight:700;color:var(--gd);margin:14px 0 8px"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Payment Timeline</div>
+    <div class="th-timeline">${timeline}</div>
+  `;
+  openM('mTH');
+}
+
+/* ============ AUDIT LOG VIEWER ============ */
+function openAuditLog() {
+  if (!auditLog.length) {
+    $('alCt').innerHTML = '<div class="nd"><i class="fas fa-clipboard-list" aria-hidden="true"></i><h3>No Activity Yet</h3><p>Actions you perform will be logged here</p></div>';
+    openM('mAL');
+    return;
+  }
+  const items = auditLog.slice(0, 200).map(e => {
+    const ic = auditIcon(e.action);
+    return `<div class="al-item">
+      <div class="al-ic ${ic.cls}" aria-hidden="true"><i class="fas ${ic.ic}"></i></div>
+      <div class="al-tx">
+        <div class="al-act">${esc(e.action.charAt(0).toUpperCase() + e.action.slice(1))}</div>
+        <div class="al-meta">${esc(e.meta || '')}</div>
+      </div>
+      <div class="al-tm">${fmtAuditRel(e.ts)}</div>
+    </div>`;
+  }).join('');
+  $('alCt').innerHTML = `
+    <div style="font-size:11px;color:var(--tx3);margin-bottom:10px;padding:8px 12px;background:var(--ib);border-radius:8px;border:1px solid var(--br)">
+      <i class="fas fa-info-circle" aria-hidden="true"></i> Showing ${Math.min(auditLog.length, 200)} of ${auditLog.length} entries (max 500 retained)
+    </div>
+    ${items}
+  `;
+  openM('mAL');
+}
+async function clearAuditLog() {
+  if (!confirm('Clear all audit log entries? This cannot be undone.')) return;
+  await IDB.clear('audit');
+  auditLog = [];
+  toast('ok', 'Audit log cleared');
+  openAuditLog();
+}
+
+/* ============ PRINT (real QR + Code128 barcode) ============ */
+/** Build QR payload for receipt verification */
+function qrPayload(r) {
+  // Compact verifiable payload: receipt no | date | amount | first 8 chars of hash
+  const sig = (r.id || '').slice(0, 8);
+  return 'BV:' + r.receiptNo + '|' + r.date + '|' + r.totalAmount + '|' + sig;
+}
+
+/** Render barcodes inside #printArea using JsBarcode (QR removed per user request) */
+function renderQRs() {
+  // Barcodes
+  const barEls = document.querySelectorAll('#printArea .rcp-bar-img');
+  barEls.forEach(el => {
+    const code = el.getAttribute('data-code');
+    if (!code) return;
+    try {
+      el.innerHTML = '';
+      JsBarcode(el, code, {
+        format: 'CODE128',
+        width: 1.6,
+        height: 36,
+        displayValue: false,
+        margin: 0,
+        background: '#ffffff'
+      });
+    } catch (e) {
+      console.warn('Barcode render failed', e);
+    }
+  });
+}
+
+function rcpHTML(r, cls, copyLabel) {
+  cls = cls || '';
+  copyLabel = copyLabel || '';
+  const titleHTML = copyLabel
+    ? '<div class="rcp-title" style="letter-spacing:3pt">' + copyLabel + '</div><div class="rcp-subtitle">Rent Payment Receipt</div>'
+    : '<div class="rcp-title">Rent Payment Receipt</div>';
+
+  // Status banner
+  const st = r.payStatus || 'Due';
+  let banner = '';
+  if (st === 'Paid') {
+    banner = '<div class="rcp-status-banner paid">PAID — Tk ' + fmtN(r.totalAmount) + ' · Outstanding: 0</div>';
+  } else if (st === 'Partial') {
+    banner = '<div class="rcp-status-banner partial">PARTIAL PAYMENT — Outstanding Due: Tk ' + fmtN(r.totalAmount) + '</div>';
+  } else if (st === 'Overdue') {
+    banner = '<div class="rcp-status-banner overdue">OVERDUE — Immediate Payment Required · Tk ' + fmtN(r.totalAmount) + '</div>';
+  } else {
+    banner = '<div class="rcp-status-banner due">DUE — Payment Pending · Tk ' + fmtN(r.totalAmount) + '</div>';
+  }
+
+  // Status-colored grand total
+  const stColor = st === 'Paid' ? '#059669' : st === 'Partial' ? '#d97706' : st === 'Overdue' ? '#7f1d1d' : '#dc2626';
+  const stLabel = st === 'Paid' ? 'PAID AMOUNT' : st === 'Partial' ? 'OUTSTANDING DUE' : st === 'Overdue' ? 'OVERDUE AMOUNT' : 'DUE AMOUNT';
+
+  return `<div class="rcp ${cls}"><div class="rcp-o"><div class="rcp-i">
+    <div class="rcp-ct" aria-hidden="true">BIJOY VILLA</div>
+    ${titleHTML}
+    <div class="rcp-hd">
+      <div class="rcp-hd-table">
+        <div class="rcp-hd-left">
+          <div class="rcp-logo" aria-hidden="true"><i class="fas fa-building"></i></div>
+        </div>
+        <div class="rcp-hd-center">
+          <h1>BIJOY VILLA</h1>
+          <div class="rcp-tag">A Home Filled with Peace, Love &amp; Endless Blessings</div>
+          <div class="rcp-est">Established 2021</div>
+        </div>
+        <div class="rcp-hd-right">
+          <div class="rcp-qr">
+            <div class="rcp-bar-img" data-code="${esc(r.receiptNo)}" aria-label="Receipt barcode"></div>
+            <div class="rcp-bar-label">${esc(r.receiptNo)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rcp-info">
+      <div><div class="ri-l">Receipt No</div><div class="ri-v rn">${esc(r.receiptNo)}</div></div>
+      <div><div class="ri-l">Date</div><div class="ri-v">${fD(r.date)}</div></div>
+      <div><div class="ri-l">Flat No</div><div class="ri-v rn">${esc(r.flatNo)}</div></div>
+      <div><div class="ri-l">Floor</div><div class="ri-v">${esc(r.floorNo)}</div></div>
+      <div><div class="ri-l">Tenant Name</div><div class="ri-v">${esc(r.ownerName)}</div></div>
+      <div><div class="ri-l">Phone</div><div class="ri-v">${esc(r.phone) || 'N/A'}</div></div>
+      <div><div class="ri-l">Rent Month</div><div class="ri-v rn">${esc(r.rentMonth)}</div></div>
+      <div><div class="ri-l">Payment Method</div><div class="ri-v">${esc(r.payMethod)}</div></div>
+      <div><div class="ri-l">Status</div><div class="ri-v">${esc(r.payStatus)}</div></div>
+      <div><div class="ri-l">Transaction ID</div><div class="ri-v">${esc(r.transId) || 'N/A'}</div></div>
+    </div>
+    <table class="rcp-tbl">
+      <thead><tr><th style="width:60%">Description</th><th style="width:40%">Amount (Tk)</th></tr></thead>
+      <tbody>
+        <tr><td>House Rent</td><td class="rt-amt">${fmtN(r.houseRent)}</td></tr>
+        <tr><td>Gas Bill</td><td class="rt-amt">${fmtN(r.gasBill)}</td></tr>
+        <tr><td>Water Bill</td><td class="rt-amt">${fmtN(r.waterBill)}</td></tr>
+        <tr><td>Electricity Bill</td><td class="rt-amt">${fmtN(r.electricityBill)}</td></tr>
+        <tr><td>Others</td><td class="rt-amt">${fmtN(r.others)}</td></tr>
+        <tr><td>Less: Advance</td><td class="rt-amt" style="color:#059669">(${fmtN(r.advance)})</td></tr>
+        <tr><td>Less: Discount</td><td class="rt-amt" style="color:#059669">(${fmtN(r.discount)})</td></tr>
+        <tr><td>Add: Late Fee</td><td class="rt-amt" style="color:#dc2626">${fmtN(r.lateFee)}</td></tr>
+        <tr><td>Add: Previous Due</td><td class="rt-amt" style="color:#d97706">${fmtN(r.due)}</td></tr>
+        <tr class="rt-total"><td>TOTAL PAYABLE</td><td class="rt-amt">Tk ${fmtN(r.totalAmount)}</td></tr>
+      </tbody>
+    </table>
+    ${banner}
+    <div class="rcp-gt" style="border-top:2pt solid ${stColor};color:${stColor}">${stLabel}: Tk ${fmtN(r.totalAmount)}</div>
+    <div class="rcp-wd">${nW(r.totalAmount)}</div>
+    ${r.notes ? '<div class="rcp-notes"><strong>Notes:</strong> ' + esc(r.notes) + '</div>' : ''}
+    <div class="rcp-dig"><span>Digital Receipt — BIJOY VILLA</span><span>Generated: ${new Date().toLocaleString()}</span></div>
+    <div class="rcp-sig">
+      <div class="sig-b"><div class="sig-l">Tenant Signature</div></div>
+      <div class="sig-b"><div class="sig-l">Authorized Signature</div></div>
+    </div>
+  </div></div></div>`;
+}
+
+function prSingle(type) {
+  const r = db.find(d => d.id === curId);
+  if (!r) { clM('mPO'); toast('er', 'Record not found'); return; }
+  clM('mPO');
+  const copyLabel = type === 'customer' ? 'CUSTOMER COPY' : 'OWNER COPY';
+  $('printArea').innerHTML = rcpHTML(r, '', copyLabel);
+  // Defer QR/barcode render to next tick (qrcodejs needs the element in DOM)
+  setTimeout(() => {
+    renderQRs();
+    addAudit('print', 'Printed ' + type + ' copy of ' + r.receiptNo);
+    setTimeout(() => window.print(), 200);
+  }, 50);
+}
+
+function prBoth() {
+  const r = db.find(d => d.id === curId);
+  if (!r) { clM('mPO'); toast('er', 'Record not found'); return; }
+  clM('mPO');
+  $('printArea').innerHTML =
+    '<div class="bw"><div class="bh">' + rcpHTML(r, 'bh', 'CUSTOMER COPY') + '</div>' +
+    '<div class="cut-line"><span><span class="scissors">&#9986;</span> CUT HERE <span class="scissors">&#9986;</span></span></div>' +
+    '<div class="bh">' + rcpHTML(r, 'bh', 'OWNER COPY') + '</div></div>';
+  setTimeout(() => {
+    renderQRs();
+    addAudit('print', 'Printed both copies of ' + r.receiptNo);
+    setTimeout(() => window.print(), 200);
+  }, 50);
+}
+
+/* ============ PDF EXPORT (html2canvas + jsPDF) ============
+   Renders the EXACT same HTML receipt (big fonts, gold borders)
+   to a canvas, then embeds it into an A4 PDF. Output is identical
+   to what browser Print produces - guaranteed to download.
+   Supports: customer / owner / both copies. */
+async function exportPDF(type) {
+  type = type || 'customer';
+  const r = db.find(d => d.id === curId);
+  if (!r) { clM('mPO'); toast('er', 'Record not found'); return; }
+  clM('mPO');
+
+  // Check libs
+  if (!window.html2canvas) { toast('er', 'PDF library not loaded yet - try again in 2s'); return; }
+  if (!window.jspdf || !window.jspdf.jsPDF) { toast('er', 'jsPDF not loaded yet - try again in 2s'); return; }
+  const { jsPDF } = window.jspdf;
+
+  toast('inf', 'Generating PDF... please wait');
+
+  try {
+    // Build the receipt HTML off-screen (clone of print layout)
+    const isBoth = (type === 'both');
+    const copyLabel1 = isBoth ? 'CUSTOMER COPY' : (type === 'owner' ? 'OWNER COPY' : 'CUSTOMER COPY');
+
+    let html;
+    if (isBoth) {
+      html = '<div class="bw"><div class="bh">' + rcpHTML(r, 'bh', 'CUSTOMER COPY') + '</div>' +
+             '<div class="cut-line"><span><span class="scissors">&#9986;</span> CUT HERE <span class="scissors">&#9986;</span></span></div>' +
+             '<div class="bh">' + rcpHTML(r, 'bh', 'OWNER COPY') + '</div></div>';
+    } else {
+      html = rcpHTML(r, '', copyLabel1);
+    }
+
+    // Create off-screen container with print-style CSS applied
+    const container = document.createElement('div');
+    container.style.cssText = 'position:fixed;left:-99999px;top:0;width:794px;background:#fff;z-index:-1;padding:10px;font-family:Poppins,Arial,sans-serif;color:#1A1A1A';
+    container.innerHTML = html;
+    document.body.appendChild(container);
+
+    // Force print-style CSS on the container (mirror of @media print rules)
+    const style = document.createElement('style');
+    style.textContent = `
+      .rcp{width:100%;max-width:774px;margin:0 auto;padding:0;position:relative;font-size:13pt;line-height:1.3}
+      .rcp-o{border:3pt solid #8B6914;padding:1pt}
+      .rcp-i{border:2pt solid #B8960C;padding:2mm 4mm;position:relative}
+      .rcp-i::after{content:'';position:absolute;inset:2mm;border:0.75pt solid rgba(201,168,76,.35);pointer-events:none}
+      .rcp-ct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:80pt;color:rgba(139,105,20,.045);font-weight:900;letter-spacing:16pt;font-family:'Playfair Display',serif;pointer-events:none;white-space:nowrap;z-index:0}
+      .rcp>*{position:relative;z-index:1}
+      .rcp-title{text-align:center;margin-bottom:2.5mm;padding:1.5mm 0;background:linear-gradient(135deg,#8B6914,#C9A84C,#A68A3E);color:#fff;font-size:14pt;font-weight:800;letter-spacing:3pt;text-transform:uppercase}
+      .rcp-subtitle{text-align:center;font-size:11pt;color:#888;letter-spacing:.5pt;margin-bottom:2mm;font-weight:600}
+      .rcp-hd{text-align:center;margin-bottom:2mm;padding-bottom:1.5mm;border-bottom:2pt solid #8B6914;position:relative}
+      .rcp-hd-table{display:flex;align-items:center;justify-content:space-between;gap:4mm}
+      .rcp-hd-left{text-align:left;flex:1}
+      .rcp-hd-center{text-align:center;flex:2}
+      .rcp-hd-right{text-align:right;flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:1mm}
+      .rcp-logo{font-size:28pt;color:#8B6914;margin-bottom:0}
+      .rcp-hd h1{font-family:'Playfair Display',Georgia,serif;font-size:24pt;font-weight:900;color:#1a1a1a;letter-spacing:3pt;margin:0}
+      .rcp-tag{font-size:12pt;color:#666;font-style:italic;margin-top:.5mm}
+      .rcp-est{font-size:10pt;color:#8B6914;letter-spacing:2pt;text-transform:uppercase;margin-top:.3mm;font-weight:700}
+      .rcp-qr{display:inline-flex;flex-direction:column;align-items:center;gap:.5mm}
+      .rcp-bar-img{height:28px;width:140px}
+      .rcp-bar-label{font-size:9pt;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.3pt;margin-top:.3mm}
+      .rcp-info{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 6mm;margin-bottom:2.5mm;font-size:13pt;padding:1.5mm;background:linear-gradient(135deg,#FFFBEB,#FEF9E7);border:0.5pt solid #E5D9B8}
+      .ri-l{font-weight:700;color:#888;font-size:9pt;text-transform:uppercase;letter-spacing:.3pt}
+      .ri-v{font-weight:700;color:#1a1a1a;word-break:break-word;font-size:13pt}
+      .ri-v.rn{color:#8B6914;font-size:15pt;font-weight:800}
+      .rcp-tbl{width:100%;border-collapse:collapse;margin-bottom:2mm}
+      .rcp-tbl th{background:linear-gradient(135deg,#8B6914,#A68A3E);color:#fff;padding:0.6mm 2.5mm;text-align:left;font-size:12pt;text-transform:uppercase;font-weight:800;border:1pt solid #8B6914;letter-spacing:.4pt}
+      .rcp-tbl th:last-child{text-align:right}
+      .rcp-tbl td{padding:0.4mm 2.5mm;border:1pt solid #B8960C;font-size:13pt}
+      .rcp-tbl tr:nth-child(even) td{background:#FEFBF0}
+      .rt-amt{text-align:right;font-weight:700}
+      .rt-total td{font-weight:800;font-size:15pt;background:linear-gradient(135deg,#FFFBEB,#FEF3C7)!important;color:#1a1a1a;border-top:2pt solid #8B6914}
+      .rcp-gt{text-align:right;font-size:22pt;font-weight:900;color:#1a1a1a;padding:1mm 0;border-top:2pt solid #8B6914}
+      .rcp-status-banner{padding:1mm 3mm;margin:1mm 0 2mm;text-align:center;font-weight:800;font-size:14pt;letter-spacing:.5pt;text-transform:uppercase}
+      .rcp-status-banner.paid{background:#d1fae5;color:#065F46;border:1pt solid #6ee7b7}
+      .rcp-status-banner.partial{background:#fef3c7;color:#92400E;border:1pt solid #fcd34d}
+      .rcp-status-banner.due{background:#fee2e2;color:#991b1b;border:1pt solid #fca5a5}
+      .rcp-status-banner.overdue{background:#fee2e2;color:#7f1d1d;border:1pt solid #f87171}
+      .rcp-wd{text-align:right;font-size:12pt;color:#666;font-style:italic;margin-bottom:1.5mm}
+      .rcp-notes{font-size:11pt;color:#555;margin-bottom:1mm;padding:0.8mm 2mm;background:#f9fafb;border:0.75pt solid #B8960C}
+      .rcp-dig{display:flex;justify-content:space-between;margin-top:1mm;padding-top:0.3mm;border-top:0.75pt solid #999;font-size:9pt;color:#999}
+      .rcp-sig{display:flex;justify-content:space-between;margin-top:2.5mm}
+      .sig-b{text-align:center;width:42%}
+      .sig-l{border-top:2pt solid #1a1a1a;margin-top:6.5mm;padding-top:0.5mm;font-size:11pt;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.8pt}
+      .bw{width:774px;margin:0 auto}
+      .bh{width:100%}
+      .bh .rcp{padding:0;font-size:9pt;line-height:1.25}
+      .bh .rcp-o{border:2pt solid #8B6914;padding:0.5pt}
+      .bh .rcp-i{padding:0.8mm 2mm;border:1.5pt solid #B8960C}
+      .bh .rcp-i::after{inset:0.5mm;border:0.5pt solid rgba(201,168,76,.25)}
+      .bh .rcp-ct{font-size:36pt;letter-spacing:8pt}
+      .bh .rcp-title{font-size:10pt;padding:0.4mm 0;margin-bottom:0.6mm;letter-spacing:2pt}
+      .bh .rcp-subtitle{font-size:6pt;margin-bottom:0.2mm}
+      .bh .rcp-hd{margin-bottom:0.5mm;padding-bottom:0.2mm}
+      .bh .rcp-hd h1{font-size:12pt;letter-spacing:1.5pt;margin:0}
+      .bh .rcp-logo{font-size:13pt;margin-bottom:0}
+      .bh .rcp-tag{font-size:6pt;margin-top:0.1mm}
+      .bh .rcp-est{font-size:5pt}
+      .bh .rcp-bar-label{font-size:5pt}
+      .bh .rcp-bar-img{height:16px;width:90px}
+      .bh .rcp-info{margin-bottom:0.8mm;gap:0.3mm 2mm;font-size:8pt;padding:0.6mm}
+      .bh .ri-l{font-size:5pt}.bh .ri-v{font-size:8pt}.bh .ri-v.rn{font-size:10pt}
+      .bh .rcp-tbl{margin-bottom:0.5mm}
+      .bh .rcp-tbl th{padding:0.3mm 1.5mm;font-size:8pt}
+      .bh .rcp-tbl td{padding:0.15mm 1.5mm;font-size:9pt}
+      .bh .rt-total td{font-size:11pt;padding:0.3mm 1.5mm}
+      .bh .rcp-gt{font-size:14pt;padding:0.4mm 0}
+      .bh .rcp-status-banner{font-size:9pt;padding:0.4mm 2mm;margin:0.4mm 0 0.6mm}
+      .bh .rcp-wd{font-size:6pt;margin-bottom:0.3mm}
+      .bh .rcp-notes{font-size:6pt;padding:0.2mm 1mm;margin-bottom:0.2mm}
+      .bh .rcp-dig{font-size:5pt;margin-top:0.1mm}
+      .bh .rcp-sig{margin-top:0.8mm}
+      .bh .sig-l{margin-top:2.5mm;font-size:6pt}
+      .cut-line{width:774px;margin:1mm auto;padding:0.5mm 0;text-align:center;border:none;position:relative}
+      .cut-line::before{content:'';position:absolute;top:50%;left:5mm;right:5mm;height:0;border-top:0.75pt dashed #999}
+      .cut-line span{position:relative;background:#fff;padding:0 4mm;font-size:11pt;font-weight:800;color:#8B6914;letter-spacing:2pt;text-transform:uppercase;display:inline-flex;align-items:center;gap:2mm}
+      .cut-line .scissors{font-size:11pt;color:#666}
+    `;
+    container.appendChild(style);
+
+    // Render barcodes (synchronous JsBarcode)
+    try {
+      const barEls = container.querySelectorAll('.rcp-bar-img');
+      barEls.forEach(el => {
+        const code = el.getAttribute('data-code');
+        if (code && window.JsBarcode) {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          el.appendChild(svg);
+          JsBarcode(svg, code, { format: 'CODE128', width: 1.6, height: 28, displayValue: false, margin: 0, background: '#ffffff' });
+        }
+      });
+    } catch (e) { console.warn('Barcode render failed', e); }
+
+    // Wait for fonts to be ready (so Playfair Display loads)
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+    await new Promise(res => setTimeout(res, 200));
+
+    // Render to canvas
+    const canvas = await html2canvas(container, {
+      scale: 4,              // 4x for TRUE 300+ DPI HD (794*4 = 3176px ≈ 384 DPI on A4)
+      useCORS: true,
+      backgroundColor: '#ffffff',
+      logging: false,
+      windowWidth: 794,
+      windowHeight: container.scrollHeight
+    });
+
+    // Clean up
+    document.body.removeChild(container);
+
+    // Create A4 PDF
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+    const pdfW = 210, pdfH = 297;
+    const margin = 5;
+    const usableW = pdfW - 2 * margin;
+    const imgW = usableW;
+    const imgH = (canvas.height * imgW) / canvas.width;
+
+    let heightLeft = imgH;
+    let position = margin;
+    const imgData = canvas.toDataURL('image/png');  // PNG lossless - no JPEG artifacts on borders
+
+    // First page
+    pdf.addImage(imgData, 'PNG', margin, position, imgW, imgH);
+    heightLeft -= (pdfH - 2 * margin);
+
+    // Additional pages if needed
+    while (heightLeft > 0) {
+      position = margin - (imgH - heightLeft);
+      pdf.addPage();
+      pdf.addImage(imgData, 'PNG', margin, position, imgW, imgH);
+      heightLeft -= (pdfH - 2 * margin);
+    }
+
+    // Save
+    const filename = isBoth
+      ? 'BV_Receipt_' + r.receiptNo + '_BothCopies.pdf'
+      : 'BV_Receipt_' + r.receiptNo + '_' + copyLabel1.replace(' ', '_') + '.pdf';
+    pdf.save(filename);
+    await addAudit('export', 'Exported PDF ' + filename);
+    toast('ok', 'PDF downloaded!');
+  } catch (err) {
+    console.error('PDF export failed:', err);
+    toast('er', 'PDF export failed: ' + err.message);
+  }
+}
+
+/* ============ EXCEL EXPORT (SheetJS) ============ */
+function exportExcel() {
+  if (!window.XLSX) { toast('er', 'Excel library not loaded'); return; }
+  if (!db.length) { toast('wa', 'No records to export'); return; }
+
+  const rows = db.map(r => ({
+    'Receipt No': r.receiptNo,
+    'Date': r.date,
+    'Flat No': r.flatNo,
+    'Floor': r.floorNo,
+    'Tenant Name': r.ownerName,
+    'Phone': r.phone,
+    'Rent Month': r.rentMonth,
+    'House Rent': r.houseRent,
+    'Gas Bill': r.gasBill,
+    'Water Bill': r.waterBill,
+    'Electricity Bill': r.electricityBill,
+    'Others': r.others,
+    'Advance': r.advance,
+    'Discount': r.discount,
+    'Late Fee': r.lateFee,
+    'Previous Due': r.due,
+    'Total Amount': r.totalAmount,
+    'Payment Method': r.payMethod,
+    'Payment Status': r.payStatus,
+    'Transaction ID': r.transId,
+    'Notes': r.notes,
+    'Created At': r.createdAt ? new Date(r.createdAt).toISOString() : ''
+  }));
+
+  const ws = XLSX.utils.json_to_sheet(rows);
+  // Set column widths
+  ws['!cols'] = [
+    { wch: 12 }, { wch: 12 }, { wch: 8 }, { wch: 14 }, { wch: 20 }, { wch: 14 },
+    { wch: 14 }, { wch: 11 }, { wch: 9 }, { wch: 9 }, { wch: 13 }, { wch: 9 },
+    { wch: 9 }, { wch: 9 }, { wch: 9 }, { wch: 11 }, { wch: 13 }, { wch: 14 },
+    { wch: 12 }, { wch: 14 }, { wch: 20 }, { wch: 22 }
+  ];
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Records');
+
+  // Add summary sheet
+  const summary = [
+    { Metric: 'Total Records', Value: db.length },
+    { Metric: 'Total Collected (Tk)', Value: db.reduce((s, r) => s + (r.totalAmount || 0), 0) },
+    { Metric: 'Paid (Tk)', Value: db.filter(r => r.payStatus === 'Paid').reduce((s, r) => s + (r.totalAmount || 0), 0) },
+    { Metric: 'Due (Tk)', Value: db.filter(r => r.payStatus === 'Due').reduce((s, r) => s + (r.totalAmount || 0), 0) },
+    { Metric: 'Overdue (Tk)', Value: db.filter(r => r.payStatus === 'Overdue').reduce((s, r) => s + (r.totalAmount || 0), 0) },
+    { Metric: 'Partial (Tk)', Value: db.filter(r => r.payStatus === 'Partial').reduce((s, r) => s + (r.totalAmount || 0), 0) },
+    { Metric: 'Exported At', Value: new Date().toISOString() }
+  ];
+  const ws2 = XLSX.utils.json_to_sheet(summary);
+  ws2['!cols'] = [{ wch: 24 }, { wch: 20 }];
+  XLSX.utils.book_append_sheet(wb, ws2, 'Summary');
+
+  XLSX.writeFile(wb, 'BV_Records_' + tS() + '.xlsx');
+  addAudit('export', 'Exported ' + db.length + ' records to Excel');
+  toast('ok', 'Excel exported!');
+}
+
+/* ============ CSV EXPORT (kept, no dependency) ============ */
+function doExportCSV() {
+  if (!db.length) { toast('wa', 'No records to export'); return; }
+  const hdr = ['Receipt No','Date','Flat','Floor','Tenant','Phone','Month','House Rent','Gas','Water','Electricity','Others','Advance','Discount','Late Fee','Due','Total','Method','Status','Transaction ID','Notes'];
+  const rows = db.map(r =>
+    [r.receiptNo, r.date, r.flatNo, r.floorNo, r.ownerName, r.phone, r.rentMonth, r.houseRent, r.gasBill, r.waterBill, r.electricityBill, r.others, r.advance, r.discount, r.lateFee, r.due, r.totalAmount, r.payMethod, r.payStatus, r.transId, r.notes]
+      .map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')
+  );
+  const csv = hdr.map(h => '"' + h + '"').join(',') + '\n' + rows.join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'BV_Export_' + tS() + '.csv'; a.click();
+  URL.revokeObjectURL(url);
+  addAudit('export', 'Exported ' + db.length + ' records to CSV');
+  toast('ok', 'CSV exported!');
+}
+
+/* ============ REPORTS ============ */
+function rReports() {
+  return `<div class="pnl">
+    <div class="pnl-h">
+      <h3><i class="fas fa-chart-bar" aria-hidden="true"></i> Reports &amp; Analytics</h3>
+      <p>Detailed financial breakdowns and summaries. Export any report to PDF or Excel.</p>
+    </div>
+    <div class="rpt-tabs">
+      <button class="rpt-tab${rptTab === 'monthly' ? ' on' : ''}" onclick="rptTab='monthly';renderPage()">Monthly</button>
+      <button class="rpt-tab${rptTab === 'yearly' ? ' on' : ''}" onclick="rptTab='yearly';renderPage()">Yearly</button>
+      <button class="rpt-tab${rptTab === 'flat' ? ' on' : ''}" onclick="rptTab='flat';renderPage()">Flat-wise</button>
+      <button class="rpt-tab${rptTab === 'payment' ? ' on' : ''}" onclick="rptTab='payment';renderPage()">Payment Method</button>
+    </div>
+    <div class="rpt-ct${rptTab === 'monthly' ? ' on' : ''}" id="rptMonthly">${rptMonthly()}</div>
+    <div class="rpt-ct${rptTab === 'yearly' ? ' on' : ''}" id="rptYearly">${rptYearly()}</div>
+    <div class="rpt-ct${rptTab === 'flat' ? ' on' : ''}" id="rptFlat">${rptFlat()}</div>
+    <div class="rpt-ct${rptTab === 'payment' ? ' on' : ''}" id="rptPayment">${rptPayment()}</div>
+    <div class="brow" style="margin-top:18px">
+      <button class="btn-p btn-sm" onclick="exportReportPDF()"><i class="fas fa-file-pdf" aria-hidden="true"></i> Export PDF</button>
+      <button class="btn-g btn-sm" onclick="exportReportExcel()"><i class="fas fa-file-excel" aria-hidden="true"></i> Export Excel</button>
+    </div>
+  </div>`;
+}
+
+function rptMonthly() {
+  if (!db.length) return '<div class="nd"><i class="fas fa-chart-bar" aria-hidden="true"></i><h3>No Data</h3></div>';
+  const map = {};
+  db.forEach(r => {
+    const m = r.rentMonth || 'Unknown';
+    if (!map[m]) map[m] = { count: 0, total: 0, paid: 0, due: 0 };
+    map[m].count++;
+    map[m].total += r.totalAmount || 0;
+    if (r.payStatus === 'Paid') map[m].paid += r.totalAmount || 0;
+    else map[m].due += r.totalAmount || 0;
+  });
+  let h = '<table class="rpt-tbl"><thead><tr><th>Month</th><th>Records</th><th>Total</th><th>Paid</th><th>Due</th></tr></thead><tbody>';
+  let gt = 0, gp = 0, gd = 0;
+  MN.forEach(m => {
+    const d = map[m]; if (!d) return;
+    gt += d.total; gp += d.paid; gd += d.due;
+    h += `<tr><td style="font-weight:700">${m}</td><td>${d.count}</td><td>Tk ${fmtN(d.total)}</td><td style="color:#34D399">Tk ${fmtN(d.paid)}</td><td style="color:#F87171">Tk ${fmtN(d.due)}</td></tr>`;
+  });
+  h += `<tr class="tot"><td>GRAND TOTAL</td><td>${db.length}</td><td>Tk ${fmtN(gt)}</td><td>Tk ${fmtN(gp)}</td><td>Tk ${fmtN(gd)}</td></tr></tbody></table>`;
+  return h;
+}
+
+function rptYearly() {
+  if (!db.length) return '<div class="nd"><i class="fas fa-calendar" aria-hidden="true"></i><h3>No Data</h3></div>';
+  const map = {};
+  db.forEach(r => {
+    const y = (r.date || '').substring(0, 4) || 'Unknown';
+    if (!map[y]) map[y] = { count: 0, total: 0 };
+    map[y].count++;
+    map[y].total += r.totalAmount || 0;
+  });
+  let h = '<table class="rpt-tbl"><thead><tr><th>Year</th><th>Records</th><th>Total Collection</th><th>Average</th></tr></thead><tbody>';
+  let gt = 0, gc = 0;
+  Object.keys(map).sort().reverse().forEach(y => {
+    const d = map[y]; gt += d.total; gc += d.count;
+    h += `<tr><td style="font-weight:700">${y}</td><td>${d.count}</td><td>Tk ${fmtN(d.total)}</td><td>Tk ${fmtN(Math.round(d.total / d.count))}</td></tr>`;
+  });
+  h += `<tr class="tot"><td>GRAND TOTAL</td><td>${gc}</td><td>Tk ${fmtN(gt)}</td><td>Tk ${fmtN(gc ? Math.round(gt / gc) : 0)}</td></tr></tbody></table>`;
+  return h;
+}
+
+function rptFlat() {
+  if (!db.length) return '<div class="nd"><i class="fas fa-home" aria-hidden="true"></i><h3>No Data</h3></div>';
+  const map = {};
+  FLATS.forEach(f => map[f] = { count: 0, total: 0 });
+  db.forEach(r => { if (map[r.flatNo]) { map[r.flatNo].count++; map[r.flatNo].total += r.totalAmount || 0; } });
+  let h = '<table class="rpt-tbl"><thead><tr><th>Flat</th><th>Floor</th><th>Records</th><th>Total</th><th>Share %</th></tr></thead><tbody>';
+  let gt = 0;
+  Object.values(map).forEach(v => gt += v.total);
+  FLATS.forEach(f => {
+    const d = map[f];
+    const pct = gt ? ((d.total / gt) * 100).toFixed(1) : '0.0';
+    h += `<tr><td style="font-weight:700;color:var(--gd)">${f}</td><td>${FLR[f]}</td><td>${d.count}</td><td>Tk ${fmtN(d.total)}</td><td>${pct}%</td></tr>`;
+  });
+  h += `<tr class="tot"><td colspan="3">GRAND TOTAL</td><td>Tk ${fmtN(gt)}</td><td>100%</td></tr></tbody></table>`;
+  return h;
+}
+
+function rptPayment() {
+  if (!db.length) return '<div class="nd"><i class="fas fa-credit-card" aria-hidden="true"></i><h3>No Data</h3></div>';
+  const map = {};
+  PMETH.forEach(p => map[p] = { count: 0, total: 0 });
+  db.forEach(r => { if (map[r.payMethod]) { map[r.payMethod].count++; map[r.payMethod].total += r.totalAmount || 0; } });
+  let h = '<table class="rpt-tbl"><thead><tr><th>Method</th><th>Records</th><th>Total</th><th>Share %</th></tr></thead><tbody>';
+  let gt = 0;
+  Object.values(map).forEach(v => gt += v.total);
+  PMETH.forEach(p => {
+    const d = map[p];
+    const pct = gt ? ((d.total / gt) * 100).toFixed(1) : '0.0';
+    h += `<tr><td style="font-weight:700">${p}</td><td>${d.count}</td><td>Tk ${fmtN(d.total)}</td><td>${pct}%</td></tr>`;
+  });
+  h += `<tr class="tot"><td>GRAND TOTAL</td><td>${db.length}</td><td>Tk ${fmtN(gt)}</td><td>100%</td></tr></tbody></table>`;
+
+  const sMap = {};
+  PSTAT.forEach(s => sMap[s] = 0);
+  db.forEach(r => { if (sMap[r.payStatus] !== undefined) sMap[r.payStatus]++; });
+  h += '<div style="margin-top:18px;font-size:12px;font-weight:700;color:var(--gd);margin-bottom:10px"><i class="fas fa-chart-pie" aria-hidden="true"></i> Payment Status Breakdown</div>';
+  h += '<div style="display:flex;gap:10px;flex-wrap:wrap">';
+  PSTAT.forEach(s => {
+    const c = s === 'Paid' ? 'bdg-g' : s === 'Partial' ? 'bdg-y' : s === 'Due' ? 'bdg-b' : 'bdg-r';
+    h += `<span class="bdg ${c}" style="font-size:12px;padding:5px 14px">${s}: ${sMap[s]}</span>`;
+  });
+  h += '</div>';
+  return h;
+}
+
+/* ============ REPORT EXPORT (PDF + Excel) ============ */
+function exportReportPDF() {
+  if (!window.jspdf || !window.jspdf.jsPDF) { toast('er', 'PDF library not loaded'); return; }
+  if (!db.length) { toast('wa', 'No data to export'); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  doc.setFontSize(16);
+  doc.setTextColor(139, 105, 20);
+  doc.text('BIJOY VILLA — ' + rptTab.toUpperCase() + ' REPORT', 14, 18);
+  doc.setFontSize(9);
+  doc.setTextColor(120, 120, 120);
+  doc.text('Generated: ' + new Date().toLocaleString(), 14, 24);
+  doc.text('Total Records: ' + db.length, 14, 29);
+
+  // Collect table rows from current report
+  const tbl = document.querySelector('.rpt-ct.on .rpt-tbl');
+  if (!tbl) { toast('er', 'No report table found'); return; }
+  const head = [[...tbl.querySelectorAll('thead th')].map(t => t.textContent.trim())];
+  const body = [...tbl.querySelectorAll('tbody tr')].map(tr =>
+    [...tr.querySelectorAll('td')].map(td => td.textContent.trim().replace(/\s+/g, ' '))
+  );
+
+  doc.autoTable({
+    startY: 34,
+    head: head,
+    body: body,
+    theme: 'striped',
+    headStyles: { fillColor: [139, 105, 20], textColor: [255, 255, 255] },
+    styles: { fontSize: 9, cellPadding: 2 },
+    margin: { left: 14, right: 14 }
+  });
+
+  doc.save('BV_Report_' + rptTab + '_' + tS() + '.pdf');
+  addAudit('export', 'Exported ' + rptTab + ' report to PDF');
+  toast('ok', 'Report PDF exported!');
+}
+
+function exportReportExcel() {
+  if (!window.XLSX) { toast('er', 'Excel library not loaded'); return; }
+  if (!db.length) { toast('wa', 'No data to export'); return; }
+  const tbl = document.querySelector('.rpt-ct.on .rpt-tbl');
+  if (!tbl) { toast('er', 'No report table found'); return; }
+  const ws = XLSX.utils.table_to_sheet(tbl);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, rptTab.charAt(0).toUpperCase() + rptTab.slice(1) + ' Report');
+  XLSX.writeFile(wb, 'BV_Report_' + rptTab + '_' + tS() + '.xlsx');
+  addAudit('export', 'Exported ' + rptTab + ' report to Excel');
+  toast('ok', 'Report Excel exported!');
+}
+
+/* ============ SETTINGS ============ */
+function rSettings() {
+  const lastBk = autoBackups[0];
+  const lastBkStr = lastBk ? new Date(lastBk.ts).toLocaleString() : 'Never';
+  return `<div class="pnl">
+    <div class="pnl-h">
+      <h3><i class="fas fa-cog" aria-hidden="true"></i> Settings</h3>
+      <p>Manage your system configuration, backups, and security.</p>
+    </div>
+    <div class="set-grid">
+      <div class="set-card">
+        <h4><i class="fas fa-download" aria-hidden="true"></i> Backup Database (JSON)</h4>
+        <p>Download all records, bin items, and audit log as a JSON file for safekeeping.</p>
+        <button class="btn-p btn-sm" onclick="doBackup()"><i class="fas fa-download" aria-hidden="true"></i> Download Backup</button>
+      </div>
+      <div class="set-card">
+        <h4><i class="fas fa-upload" aria-hidden="true"></i> Restore Database</h4>
+        <p>Upload a previously saved backup file. This will replace all current data.</p>
+        <button class="btn-o btn-sm" onclick="trigRestore()"><i class="fas fa-upload" aria-hidden="true"></i> Upload Backup</button>
+        <input type="file" id="rstFile" accept=".json" style="display:none" onchange="handleRestore(this)">
+      </div>
+      <div class="set-card">
+        <h4><i class="fas fa-file-excel" aria-hidden="true"></i> Export to Excel (.xlsx)</h4>
+        <p>Export all records to a real Excel spreadsheet with summary sheet.</p>
+        <button class="btn-g btn-sm" onclick="exportExcel()"><i class="fas fa-file-excel" aria-hidden="true"></i> Export Excel</button>
+      </div>
+      <div class="set-card">
+        <h4><i class="fas fa-file-csv" aria-hidden="true"></i> Export to CSV</h4>
+        <p>Export all records to a CSV spreadsheet file (no library needed).</p>
+        <button class="btn-b btn-sm" onclick="doExportCSV()"><i class="fas fa-file-csv" aria-hidden="true"></i> Export CSV</button>
+      </div>
+      <div class="set-card">
+        <h4><i class="fas fa-key" aria-hidden="true"></i> Change Password</h4>
+        <p>Update your login password. Passwords are hashed with SHA-256 + random salt.</p>
+        <button class="btn-b btn-sm" onclick="openA('aCPw')"><i class="fas fa-key" aria-hidden="true"></i> Change Password</button>
+      </div>
+      <div class="set-card">
+        <h4><i class="fas fa-palette" aria-hidden="true"></i> Toggle Theme</h4>
+        <p>Switch between dark and light mode. Preference is saved automatically.</p>
+        <button class="btn-b btn-sm" onclick="togTheme()"><i class="fas fa-moon" aria-hidden="true"></i> Toggle Theme</button>
+      </div>
+      <div class="set-card">
+        <h4><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Auto-Backup</h4>
+        <p>Last auto-backup: <strong style="color:var(--gd)">${lastBkStr}</strong>. Auto-saves every 5 minutes.</p>
+        <button class="btn-p btn-sm" onclick="doAutoBackup().then(()=>toast('ok','Auto-backup created'))"><i class="fas fa-bolt" aria-hidden="true"></i> Backup Now</button>
+      </div>
+      <div class="set-card">
+        <h4><i class="fas fa-trash-alt" aria-hidden="true"></i> Reset Database</h4>
+        <p style="color:var(--rd)">Permanently delete ALL records, bin items, and audit logs. This cannot be undone!</p>
+        <button class="btn-d btn-sm" onclick="resetDB()"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Reset All Data</button>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;padding:14px;background:var(--ib);border-radius:var(--r3);border:1px solid var(--br);text-align:center">
+      <div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">System Information</div>
+      <div style="font-size:12px;color:var(--tx2)">
+        Total Records: <strong style="color:var(--gd)">${db.length}</strong> ·
+        Bin Items: <strong style="color:var(--or)">${bin.length}</strong> ·
+        Audit Entries: <strong style="color:var(--gd)">${auditLog.length}</strong> ·
+        Auto-Backups: <strong style="color:var(--gd)">${autoBackups.length}</strong> ·
+        Storage: <strong style="color:var(--gd)">IndexedDB v3</strong>
+      </div>
+      <div style="font-size:9.5px;color:var(--tx3);margin-top:6px">BIJOY VILLA Rent Management System v${APP_VERSION}</div>
+    </div>
+  </div>`;
+}
+
+/* ============ BACKUP / RESTORE ============ */
+async function doBackup() {
+  const data = {
+    version: 3,
+    appVersion: APP_VERSION,
+    exportedAt: new Date().toISOString(),
+    records: db,
+    bin: bin,
+    auditLog: auditLog.slice(0, 200)
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'BV_Backup_' + tS() + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  await addAudit('backup', 'Downloaded JSON backup (' + db.length + ' records)');
+  toast('ok', 'Backup downloaded!');
+}
+
+function trigRestore() { $('rstFile').click(); }
+function handleRestore(inp) {
+  const f = inp.files[0];
+  if (!f) return;
+  inp.value = '';
+  rstFile = f;
+  openA('aRst');
+}
+async function doRestore() {
+  const f = rstFile;
+  if (!f) { clA('aRst'); return; }
+  try {
+    const txt = await f.text();
+    const data = JSON.parse(txt);
+    if (!data.records || !Array.isArray(data.records)) {
+      toast('er', 'Invalid backup file!');
+      clA('aRst');
+      return;
+    }
+    await IDB.clear('records');
+    await IDB.clear('bin');
+    for (const r of data.records) await IDB.put('records', r);
+    if (data.bin && Array.isArray(data.bin)) for (const r of data.bin) await IDB.put('bin', r);
+    await loadDB();
+    await addAudit('restore_db', 'Restored database from backup (' + db.length + ' records)');
+    clA('aRst');
+    toast('ok', 'Database restored! (' + db.length + ' records)');
+    renderPage();
+    updateBinBadge();
+  } catch (e) {
+    console.error(e);
+    toast('er', 'Failed to parse backup: ' + e.message);
+    clA('aRst');
+  } finally {
+    rstFile = null;
+  }
+}
+
+function resetDB() {
+  $('rstConfirm').value = '';
+  openA('aRstDB');
+}
+async function cfmResetDB() {
+  const v = $('rstConfirm').value.trim().toUpperCase();
+  if (v !== 'DELETE') { toast('er', 'Type DELETE to confirm'); return; }
+  await IDB.clear('records');
+  await IDB.clear('bin');
+  await IDB.clear('audit');
+  await IDB.clear('autobk');
+  db = []; bin = []; auditLog = []; autoBackups = [];
+  await addAudit('reset', 'Reset entire database');
+  clA('aRstDB');
+  toast('ok', 'Database reset');
+  renderPage();
+  updateBinBadge();
+}
+
+
+// Enter key on login password field
+document.addEventListener('DOMContentLoaded', () => {
+  const lgP = $('lgP');
+  if (lgP) lgP.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  const lgU = $('lgU');
+  if (lgU) lgU.addEventListener('keydown', e => { if (e.key === 'Enter') $('lgP')?.focus(); });
+
+  // Password strength meter on change password
+  const cpNew = $('cpNew');
+  if (cpNew) cpNew.addEventListener('input', () => {
+    const s = pwStrength(cpNew.value);
+    const el = $('pwStrength');
+    if (!el) return;
+    const labels = ['empty', 'weak', 'fair', 'good', 'strong'];
+    const colors = ['var(--tx3)', 'var(--rd)', 'var(--or)', 'var(--gl)', 'var(--gn)'];
+    el.textContent = labels[s] || 'weak';
+    el.style.color = colors[s] || 'var(--rd)';
+  });
+});
+
+/* ============ WINDOW RESIZE → schedule chart ============ */
+let _resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(_resizeTimer);
+  _resizeTimer = setTimeout(() => { if (curPage === 'dash') scheduleChart(); }, 200);
+}, { passive: true });
+
+/* ============ CHECK AUTH ============ */
+async function checkAuth() {
+  const auth = sessionStorage.getItem('bv_a') === '1';
+  if (auth) {
+    $('lgScr').classList.add('hide');
+    renderApp();
+    resetSess();
+    startAutoBackup();
+  }
+}
+
+/* ============ INIT ============ */
+async function init() {
+  try {
+    await IDB.init();
+    await ensureDefaultCreds();
+    await loadDB();
+    await loadTheme();
+    setTimeout(() => $('ldScr').classList.add('hide'), 800);
+    await checkAuth();
+  } catch (err) {
+    console.error('Init failed:', err);
+    const ld = $('ldScr');
+    if (ld) {
+      ld.innerHTML = '<div class="ld-t"><div class="ld-r" aria-hidden="true"></div><h2 style="color:#F87171">INIT ERROR</h2><p style="color:var(--tx2);max-width:320px;margin-top:8px">' + esc(err.message) + '</p><p style="color:var(--tx3);font-size:11px;margin-top:10px">Try clearing site data or use a modern browser.</p></div>';
+    }
+  }
+}
+init();
+</script>
+</body>
+</html>
